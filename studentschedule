@@ -1,11 +1,135 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="beely">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ms. Jannie Class Tracker</title>
   <style>
+    /* ===================== BASE & THEME TOKENS ===================== */
     :root {
+      --p-bg: #dcfce7; --p-tx: #15803d; --p-bd: #bbf7d0;
+      --a-bg: #fee2e2; --a-tx: #b91c1c; --a-bd: #fecaca;
+      --e-bg: #fef3c7; --e-tx: #b45309; --e-bd: #fde68a;
+      --l-bg: #dbeafe; --l-tx: #1d4ed8; --l-bd: #bfdbfe;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+      --shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+      --radius: 15px;
+      --radius-sm: 9px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    /* 1. Beely Yellow (Default) */
+    [data-theme="beely"] {
+      --bg: #fefce8;
+      --surface: #ffffff;
+      --surface-alt: #fffdf2;
+      --border: #fde68a;
+      --border-strong: #f6c953;
+      --text: #422006;
+      --text-secondary: #713f12;
+      --text-muted: #9a6b28;
+      --primary: #d97706;
+      --primary-hover: #b45309;
+      --primary-soft: #fef3c7;
+      --brand-grad: linear-gradient(135deg, #facc15, #f59e0b);
+      --brand-shadow: rgba(217, 119, 6, 0.30);
+      --weekend-bg: #fef7d0;
+      --today-bg: #fff3b0;
+      --today-bd: #d97706;
+      --hover-row: #fffbeb;
+      --focus-ring: rgba(217, 119, 6, 0.18);
+    }
+
+    /* 2. Hello Kitty Pink */
+    [data-theme="kitty"] {
+      --bg: #fff1f5;
+      --surface: #ffffff;
+      --surface-alt: #fff7fa;
+      --border: #fbcfe8;
+      --border-strong: #f9a8d4;
+      --text: #4a0d28;
+      --text-secondary: #831843;
+      --text-muted: #a65779;
+      --primary: #ec4899;
+      --primary-hover: #db2777;
+      --primary-soft: #fce7f3;
+      --brand-grad: linear-gradient(135deg, #f472b6, #ec4899);
+      --brand-shadow: rgba(236, 72, 153, 0.30);
+      --weekend-bg: #ffe4ef;
+      --today-bg: #ffd6e8;
+      --today-bd: #ec4899;
+      --hover-row: #fff5f9;
+      --focus-ring: rgba(236, 72, 153, 0.18);
+    }
+
+    /* 3. Cinnamoroll Sky Blue */
+    [data-theme="cinnamoroll"] {
+      --bg: #eff8ff;
+      --surface: #ffffff;
+      --surface-alt: #f5fbff;
+      --border: #bae6fd;
+      --border-strong: #7dd3fc;
+      --text: #0c2d48;
+      --text-secondary: #1e4f73;
+      --text-muted: #5282a6;
+      --primary: #0ea5e9;
+      --primary-hover: #0284c7;
+      --primary-soft: #e0f2fe;
+      --brand-grad: linear-gradient(135deg, #38bdf8, #0ea5e9);
+      --brand-shadow: rgba(14, 165, 233, 0.28);
+      --weekend-bg: #e0f2fe;
+      --today-bg: #ccebff;
+      --today-bd: #0284c7;
+      --hover-row: #f0f9ff;
+      --focus-ring: rgba(14, 165, 233, 0.18);
+    }
+
+    /* 4. Kuromi Purple */
+    [data-theme="kuromi"] {
+      --bg: #f5f3ff;
+      --surface: #ffffff;
+      --surface-alt: #faf8ff;
+      --border: #ddd6fe;
+      --border-strong: #c4b5fd;
+      --text: #2e1065;
+      --text-secondary: #4c1d95;
+      --text-muted: #785bab;
+      --primary: #7c3aed;
+      --primary-hover: #6d28d9;
+      --primary-soft: #ede9fe;
+      --brand-grad: linear-gradient(135deg, #a78bfa, #6d28d9);
+      --brand-shadow: rgba(124, 58, 237, 0.30);
+      --weekend-bg: #ede9fe;
+      --today-bg: #e3dcff;
+      --today-bd: #7c3aed;
+      --hover-row: #f7f4ff;
+      --focus-ring: rgba(124, 58, 237, 0.18);
+    }
+
+    /* 5. Matcha Green */
+    [data-theme="matcha"] {
+      --bg: #f0fdf4;
+      --surface: #ffffff;
+      --surface-alt: #f7fef9;
+      --border: #bbf7d0;
+      --border-strong: #86efac;
+      --text: #052e16;
+      --text-secondary: #166534;
+      --text-muted: #4b8361;
+      --primary: #16a34a;
+      --primary-hover: #15803d;
+      --primary-soft: #dcfce7;
+      --brand-grad: linear-gradient(135deg, #4ade80, #16a34a);
+      --brand-shadow: rgba(22, 163, 74, 0.28);
+      --weekend-bg: #dcfce7;
+      --today-bg: #c7f7d8;
+      --today-bd: #15803d;
+      --hover-row: #f2fdf6;
+      --focus-ring: rgba(22, 163, 74, 0.18);
+    }
+
+    /* 6. Classic Indigo */
+    [data-theme="indigo"] {
       --bg: #f4f6fb;
       --surface: #ffffff;
       --surface-alt: #f8fafc;
@@ -17,19 +141,26 @@
       --primary: #4f46e5;
       --primary-hover: #4338ca;
       --primary-soft: #eef2ff;
-      --p-bg: #dcfce7; --p-tx: #15803d; --p-bd: #bbf7d0;
-      --a-bg: #fee2e2; --a-tx: #b91c1c; --a-bd: #fecaca;
-      --e-bg: #fef3c7; --e-tx: #b45309; --e-bd: #fde68a;
-      --l-bg: #dbeafe; --l-tx: #1d4ed8; --l-bd: #bfdbfe;
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-      --shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
-      --radius: 14px;
-      --radius-sm: 9px;
-      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --brand-grad: linear-gradient(135deg, #4f46e5, #6366f1);
+      --brand-shadow: rgba(79, 70, 229, 0.26);
+      --weekend-bg: #f1f5f9;
+      --today-bg: #e0e7ff;
+      --today-bd: #4f46e5;
+      --hover-row: #f8faff;
+      --focus-ring: rgba(79, 70, 229, 0.16);
     }
 
     * { box-sizing: border-box; }
-    html, body { margin: 0; padding: 0; font-family: var(--font); background: var(--bg); color: var(--text); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    html, body {
+      margin: 0; padding: 0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
     button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
     button { cursor: pointer; }
     h1, h2, h3, h4, p { margin: 0; }
@@ -44,9 +175,9 @@
       box-shadow: var(--shadow-sm);
     }
     .header-inner {
-      max-width: 1360px;
+      max-width: 1440px;
       margin: 0 auto;
-      padding: 12px 20px 0;
+      padding: 11px 20px 0;
     }
     .header-top {
       display: flex;
@@ -54,27 +185,56 @@
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      padding-bottom: 12px;
+      padding-bottom: 11px;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .brand { display: flex; align-items: center; gap: 11px; }
     .brand-icon {
       width: 40px;
       height: 40px;
-      border-radius: 11px;
-      background: linear-gradient(135deg, #4f46e5, #6366f1);
+      border-radius: 12px;
+      background: var(--brand-grad);
       color: #fff;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      box-shadow: 0 3px 10px rgba(79, 70, 229, 0.25);
+      box-shadow: 0 4px 12px var(--brand-shadow);
+      transition: background 0.2s ease, box-shadow 0.2s ease;
     }
     .brand-title { font-size: 17px; font-weight: 700; letter-spacing: -0.02em; color: var(--text); }
-    .brand-sub { font-size: 12px; color: var(--text-muted); margin-top: 1px; }
+    .brand-sub { font-size: 11.5px; color: var(--text-muted); margin-top: 1px; }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Quick Theme Swatches in Header */
+    .theme-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 9px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+    }
+    .theme-dot {
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.9);
+      box-shadow: 0 0 0 1px rgba(15,23,42,0.16);
+      padding: 0;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .theme-dot:hover { transform: scale(1.16); }
+    .theme-dot.active {
+      transform: scale(1.18);
+      box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--text);
+    }
 
     .month-switcher {
       display: inline-flex;
@@ -83,24 +243,25 @@
       border: 1px solid var(--border);
       border-radius: 999px;
       padding: 3px;
-      gap: 4px;
+      gap: 2px;
     }
     .month-switcher button {
       border: none;
       background: transparent;
       border-radius: 999px;
-      width: 30px;
-      height: 30px;
+      width: 29px;
+      height: 29px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       color: var(--text-secondary);
-      font-weight: 600;
+      font-weight: 700;
+      font-size: 16px;
       transition: background 0.15s;
     }
-    .month-switcher button:hover { background: var(--border); color: var(--text); }
+    .month-switcher button:hover { background: var(--primary-soft); color: var(--primary); }
     .month-label {
-      min-width: 126px;
+      min-width: 122px;
       text-align: center;
       font-weight: 600;
       font-size: 13px;
@@ -110,39 +271,27 @@
     }
     .month-label:hover { color: var(--primary); }
 
-    /* Tabs */
-    .nav-tabs {
-      display: flex;
-      gap: 4px;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
+    /* Nav Tabs */
+    .nav-tabs { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
     .nav-tabs::-webkit-scrollbar { display: none; }
     .nav-tab {
       border: none;
       background: transparent;
-      padding: 10px 15px;
+      padding: 10px 14px;
       font-weight: 600;
       font-size: 13px;
       color: var(--text-muted);
       border-bottom: 2.5px solid transparent;
       white-space: nowrap;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
       transition: color 0.15s, border-color 0.15s;
     }
     .nav-tab:hover { color: var(--text); }
     .nav-tab.active { color: var(--primary); border-bottom-color: var(--primary); }
 
     /* Main */
-    .main {
-      max-width: 1360px;
-      margin: 0 auto;
-      padding: 20px;
-    }
+    .main { max-width: 1440px; margin: 0 auto; padding: 18px 20px 30px; }
     .tab-pane { display: none; }
-    .tab-pane.active { display: block; animation: fadeIn 0.18s ease; }
+    .tab-pane.active { display: block; animation: fadeIn 0.16s ease; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
 
     .sample-banner {
@@ -151,9 +300,9 @@
       justify-content: space-between;
       gap: 12px;
       background: var(--primary-soft);
-      border: 1px solid #c7d2fe;
-      color: #3730a3;
-      padding: 10px 14px;
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+      padding: 9px 14px;
       border-radius: var(--radius-sm);
       margin-bottom: 16px;
       font-size: 13px;
@@ -190,7 +339,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px 18px;
+      padding: 15px 17px;
       box-shadow: var(--shadow-sm);
       position: relative;
       overflow: hidden;
@@ -202,27 +351,18 @@
       width: 4px;
       background: var(--accent, var(--primary));
     }
-    .kpi-label { font-size: 12px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.03em; }
-    .kpi-value { font-size: 23px; font-weight: 700; color: var(--text); margin-top: 6px; letter-spacing: -0.02em; }
-    .kpi-hint { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+    .kpi-label { font-size: 11.5px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.03em; }
+    .kpi-value { font-size: 22px; font-weight: 700; color: var(--text); margin-top: 5px; letter-spacing: -0.02em; }
+    .kpi-hint { font-size: 12px; color: var(--text-muted); margin-top: 3px; }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1.25fr 1fr;
-      gap: 16px;
-      align-items: start;
-    }
+    .grid-2 { display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; align-items: start; }
     @media (max-width: 960px) { .grid-2 { grid-template-columns: 1fr; } }
 
-    .class-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 12px;
-    }
+    .class-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 12px; }
     .class-tile {
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      padding: 14px;
+      padding: 13px 14px;
       background: var(--surface-alt);
       transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
       cursor: pointer;
@@ -230,7 +370,7 @@
     .class-tile:hover { border-color: var(--primary); box-shadow: var(--shadow); transform: translateY(-1px); }
     .class-tile-name { font-weight: 700; font-size: 14px; color: var(--text); }
     .class-tile-meta { font-size: 12px; color: var(--text-muted); margin-top: 3px; }
-    .class-tile-stats { display: flex; justify-content: space-between; margin-top: 10px; font-size: 12px; font-weight: 600; color: var(--text-secondary); }
+    .class-tile-stats { display: flex; justify-content: space-between; margin-top: 9px; font-size: 12px; font-weight: 600; color: var(--text-secondary); }
 
     /* Buttons */
     .btn {
@@ -239,44 +379,38 @@
       justify-content: center;
       gap: 6px;
       border-radius: var(--radius-sm);
-      padding: 8px 13px;
+      padding: 7px 13px;
       font-size: 13px;
       font-weight: 600;
       border: 1px solid var(--border-strong);
       background: var(--surface);
       color: var(--text);
-      transition: background 0.15s, border-color 0.15s, color 0.15s;
+      transition: background 0.15s, border-color 0.15s;
       white-space: nowrap;
     }
-    .btn:hover { background: var(--surface-alt); border-color: #94a3b8; }
-    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn:hover { background: var(--surface-alt); border-color: var(--primary); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
     .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
     .btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
-    .btn-soft { background: var(--primary-soft); border-color: #c7d2fe; color: var(--primary); }
-    .btn-soft:hover { background: #e0e7ff; }
+    .btn-soft { background: var(--primary-soft); border-color: var(--border-strong); color: var(--primary); }
+    .btn-soft:hover { filter: brightness(0.96); }
     .btn-success { background: #16a34a; border-color: #16a34a; color: #fff; }
     .btn-success:hover { background: #15803d; }
     .btn-danger { background: #dc2626; border-color: #dc2626; color: #fff; }
     .btn-danger:hover { background: #b91c1c; }
     .btn-danger-outline { background: var(--surface); border-color: #fecaca; color: #b91c1c; }
-    .btn-danger-outline:hover { background: #fee2e2; }
+    .btn-danger-outline:hover { background: #fee2e2; border-color: #fca5a5; }
     .btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 7px; }
     .btn-xs { padding: 3px 8px; font-size: 11px; border-radius: 6px; }
 
     /* Form Controls */
-    .toolbar {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
+    .toolbar { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; margin-bottom: 13px; }
     .toolbar-spacer { flex: 1; }
     .input, .select, .textarea {
       border: 1px solid var(--border-strong);
       background: var(--surface);
       border-radius: var(--radius-sm);
-      padding: 7px 11px;
+      padding: 7px 10px;
       font-size: 13px;
       color: var(--text);
       outline: none;
@@ -284,7 +418,7 @@
     }
     .input:focus, .select:focus, .textarea:focus {
       border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+      box-shadow: 0 0 0 3px var(--focus-ring);
     }
     .textarea { width: 100%; resize: vertical; min-height: 82px; }
     .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
@@ -294,7 +428,7 @@
     .checkbox-row { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-secondary); cursor: pointer; }
 
     /* Filter Pills */
-    .pill-group { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+    .pill-group { display: inline-flex; gap: 5px; flex-wrap: wrap; }
     .pill {
       padding: 5px 11px;
       border-radius: 999px;
@@ -303,7 +437,9 @@
       color: var(--text-secondary);
       font-size: 12px;
       font-weight: 600;
+      transition: background 0.14s, color 0.14s;
     }
+    .pill:hover { border-color: var(--primary); }
     .pill.active { background: var(--primary); border-color: var(--primary); color: #fff; }
 
     /* Badges */
@@ -321,11 +457,11 @@
     .badge-red { background: var(--a-bg); color: var(--a-tx); border-color: var(--a-bd); }
     .badge-amber { background: var(--e-bg); color: var(--e-tx); border-color: var(--e-bd); }
     .badge-blue { background: var(--l-bg); color: var(--l-tx); border-color: var(--l-bd); }
-    .badge-slate { background: #f1f5f9; color: #475569; border-color: #e2e8f0; }
-    .badge-indigo { background: var(--primary-soft); color: var(--primary); border-color: #c7d2fe; }
+    .badge-slate { background: var(--surface-alt); color: var(--text-secondary); border-color: var(--border-strong); }
+    .badge-theme { background: var(--primary-soft); color: var(--primary); border-color: var(--border-strong); }
 
     /* Legend */
-    .legend { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 12px; color: var(--text-muted); margin-bottom: 10px; }
+    .legend { display: flex; align-items: center; gap: 11px; flex-wrap: wrap; font-size: 12px; color: var(--text-muted); margin-bottom: 10px; }
     .legend-item { display: inline-flex; align-items: center; gap: 5px; }
     .legend-box { width: 20px; height: 20px; border-radius: 5px; font-weight: 700; font-size: 11px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid transparent; }
 
@@ -338,22 +474,17 @@
       position: relative;
     }
     table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13px; }
-    th, td {
-      padding: 10px 11px;
-      border-bottom: 1px solid var(--border);
-      text-align: left;
-      vertical-align: middle;
-    }
+    th, td { padding: 9px 11px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
     thead th {
       background: var(--surface-alt);
       color: var(--text-secondary);
       font-weight: 700;
-      font-size: 12px;
+      font-size: 11.5px;
       white-space: nowrap;
       border-bottom: 1px solid var(--border-strong);
     }
     tbody tr:last-child td { border-bottom: none; }
-    tbody tr:hover td { background: #fafbff; }
+    tbody tr:hover td { background: var(--hover-row); }
     .text-right { text-align: right; }
     .text-center { text-align: center; }
     .muted { color: var(--text-muted); font-size: 12px; }
@@ -361,106 +492,193 @@
     .fw-700 { font-weight: 700; }
     .nowrap { white-space: nowrap; }
 
-    /* Attendance Matrix Sticky Columns */
+    /* Attendance Matrix (Full Month 1–31 & Sessions Only) */
     .att-table th.col-stu, .att-table td.col-stu {
       position: sticky;
       left: 0;
-      z-index: 3;
+      z-index: 4;
       background: var(--surface);
-      min-width: 190px;
-      max-width: 230px;
+      min-width: 175px;
+      max-width: 215px;
       border-right: 1px solid var(--border-strong);
+      padding: 7px 10px;
     }
-    .att-table thead th.col-stu { background: var(--surface-alt); z-index: 5; }
-    .att-table tbody tr:hover td.col-stu { background: #fafbff; }
-    .att-table tfoot td.col-stu { background: var(--surface-alt); font-weight: 700; border-top: 1px solid var(--border-strong); border-bottom: none; }
-    .att-table tfoot td { background: var(--surface-alt); font-size: 12px; font-weight: 600; border-top: 1px solid var(--border-strong); border-bottom: none; }
+    .att-table thead th.col-stu { background: var(--surface-alt); z-index: 6; }
+    .att-table tbody tr:hover td.col-stu { background: var(--hover-row); }
+    .att-table tfoot td.col-stu, .att-table tfoot td {
+      background: var(--surface-alt);
+      font-size: 11px;
+      font-weight: 700;
+      border-top: 1px solid var(--border-strong);
+      border-bottom: none;
+      padding: 6px 2px;
+    }
+    .att-table tfoot td.col-stu { padding: 6px 10px; }
 
     .att-table th.date-th {
       text-align: center;
-      min-width: 62px;
-      padding: 6px 4px;
+      min-width: 42px;
+      width: 42px;
+      padding: 5px 2px;
       cursor: pointer;
       transition: background 0.12s;
+      border-right: 1px solid var(--border);
     }
-    .att-table th.date-th:hover { background: #e2e8f0; }
-    .date-day { font-size: 13px; font-weight: 700; color: var(--text); display: block; }
-    .date-dow { font-size: 10px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; }
+    .att-table th.date-th:hover { filter: brightness(0.95); }
+    .att-table th.date-th.is-weekend, .att-table td.att-cell.is-weekend { background: var(--weekend-bg); }
+    .att-table th.date-th.is-today {
+      background: var(--today-bg);
+      box-shadow: inset 0 2px 0 var(--today-bd), inset 1px 0 0 var(--today-bd), inset -1px 0 0 var(--today-bd);
+    }
+    .att-table td.att-cell.is-today {
+      background: var(--today-bg);
+      box-shadow: inset 1px 0 0 var(--today-bd), inset -1px 0 0 var(--today-bd);
+    }
+    .att-table th.date-th.has-session .date-day { color: var(--primary); }
+    .session-dot {
+      display: block;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--primary);
+      margin: 2px auto 0;
+    }
+    .date-day { font-size: 12px; font-weight: 700; color: var(--text); display: block; line-height: 1.2; }
+    .date-dow { font-size: 9.5px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; display: block; }
 
-    .att-cell {
-      padding: 4px !important;
+    .att-table td.att-cell {
+      padding: 3px 2px;
       text-align: center;
-      min-width: 62px;
+      min-width: 42px;
+      border-right: 1px solid var(--border);
     }
+    .att-table.mode-sessions th.date-th, .att-table.mode-sessions td.att-cell { min-width: 60px; width: 60px; }
     .att-btn {
       position: relative;
-      width: 48px;
-      height: 36px;
-      border-radius: 8px;
+      width: 34px;
+      height: 31px;
+      border-radius: 7px;
       border: 1px dashed var(--border-strong);
-      background: #fff;
+      background: var(--surface);
       color: var(--text-muted);
       font-weight: 700;
-      font-size: 13px;
+      font-size: 12px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.08s, background 0.12s;
+      transition: transform 0.08s, background 0.1s;
       user-select: none;
+      padding: 0;
     }
-    .att-btn:hover { transform: scale(1.04); }
+    .att-table.mode-sessions .att-btn { width: 46px; height: 34px; font-size: 13px; }
+    .att-btn:hover { transform: scale(1.06); border-color: var(--primary); }
     .att-btn.st-P { background: var(--p-bg); color: var(--p-tx); border: 1px solid var(--p-bd); }
     .att-btn.st-A { background: var(--a-bg); color: var(--a-tx); border: 1px solid var(--a-bd); }
     .att-btn.st-E { background: var(--e-bg); color: var(--e-tx); border: 1px solid var(--e-bd); }
     .att-btn.st-L { background: var(--l-bg); color: var(--l-tx); border: 1px solid var(--l-bd); }
+
     .note-trigger {
       position: absolute;
       top: -4px;
       right: -4px;
-      width: 16px;
-      height: 16px;
+      width: 13px;
+      height: 13px;
       border-radius: 50%;
       border: 1px solid var(--border-strong);
-      background: #fff;
+      background: var(--surface);
       color: var(--text-muted);
-      font-size: 9px;
+      font-size: 8px;
+      font-weight: 800;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       opacity: 0;
-      transition: opacity 0.12s;
       padding: 0;
       line-height: 1;
     }
     .att-btn:hover .note-trigger, .note-trigger.has-note { opacity: 1; }
     .note-trigger.has-note { background: var(--primary); border-color: var(--primary); color: #fff; }
 
-    /* Sticky Right Summary Columns (Desktop) */
+    /* Sticky Right Summary Columns (Wide screens) */
     .att-table th.sum-col, .att-table td.sum-col {
       text-align: center;
-      padding: 8px 6px;
-      font-weight: 600;
-      font-size: 12px;
+      padding: 6px 3px;
+      font-weight: 700;
+      font-size: 11.5px;
       background: var(--surface);
       box-sizing: border-box;
     }
     .att-table thead th.sum-col { background: var(--surface-alt); }
-    .att-table tbody tr:hover td.sum-col { background: #fafbff; }
+    .att-table tbody tr:hover td.sum-col { background: var(--hover-row); }
     .att-table tfoot td.sum-col { background: var(--surface-alt); }
-    @media (min-width: 900px) {
-      .att-table .s-tot  { position: sticky; right: 204px; width: 46px; min-width: 46px; z-index: 3; border-left: 1px solid var(--border-strong); }
-      .att-table .s-p    { position: sticky; right: 168px; width: 36px; min-width: 36px; z-index: 3; }
-      .att-table .s-a    { position: sticky; right: 132px; width: 36px; min-width: 36px; z-index: 3; }
-      .att-table .s-e    { position: sticky; right: 96px;  width: 36px; min-width: 36px; z-index: 3; }
-      .att-table .s-l    { position: sticky; right: 60px;  width: 36px; min-width: 36px; z-index: 3; }
-      .att-table .s-rate { position: sticky; right: 0;     width: 60px; min-width: 60px; z-index: 3; }
-      .att-table thead .sum-col { z-index: 5; }
-    }
-    @media (max-width: 899px) {
-      .att-table .s-tot { border-left: 1px solid var(--border-strong); }
+    .att-table .s-tot { border-left: 1px solid var(--border-strong); }
+    @media (min-width: 1024px) {
+      .att-table .s-tot  { position: sticky; right: 182px; width: 40px; min-width: 40px; z-index: 4; }
+      .att-table .s-p    { position: sticky; right: 150px; width: 32px; min-width: 32px; z-index: 4; }
+      .att-table .s-a    { position: sticky; right: 118px; width: 32px; min-width: 32px; z-index: 4; }
+      .att-table .s-e    { position: sticky; right: 86px;  width: 32px; min-width: 32px; z-index: 4; }
+      .att-table .s-l    { position: sticky; right: 54px;  width: 32px; min-width: 32px; z-index: 4; }
+      .att-table .s-rate { position: sticky; right: 0;     width: 54px; min-width: 54px; z-index: 4; }
+      .att-table thead .sum-col { z-index: 6; }
     }
 
-    /* Alert list */
+    /* Grouped Grade Cards (Students Tab) */
+    .grade-group {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      overflow: hidden;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .grade-group-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 16px;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      user-select: none;
+    }
+    .grade-group-head:hover { background: var(--primary-soft); }
+    .grade-group-title { display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 14px; color: var(--text); }
+    .grade-chevron { display: inline-block; transition: transform 0.15s ease; color: var(--primary); font-size: 12px; }
+    .grade-group.collapsed .grade-chevron { transform: rotate(-90deg); }
+    .grade-group.collapsed .grade-group-head { border-bottom: none; }
+    .grade-group.collapsed .grade-group-body { display: none; }
+
+    /* Theme Picker Cards in Settings */
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 11px;
+    }
+    .theme-card {
+      border: 2px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 11px 12px;
+      background: var(--surface);
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.12s, border-color 0.15s, box-shadow 0.15s;
+    }
+    .theme-card:hover { transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+    .theme-card.active { border-color: var(--primary); box-shadow: 0 0 0 3px var(--focus-ring); }
+    .theme-preview-bar {
+      height: 28px;
+      border-radius: 7px;
+      display: flex;
+      overflow: hidden;
+      margin-bottom: 8px;
+      border: 1px solid rgba(15,23,42,0.08);
+    }
+    .theme-preview-bar span { flex: 1; }
+    .theme-card-name { font-weight: 700; font-size: 13px; color: var(--text); }
+    .theme-card-sub { font-size: 11.5px; color: var(--text-muted); margin-top: 1px; }
+
+    /* Alerts */
     .alert-list { display: flex; flex-direction: column; gap: 8px; }
     .alert-item {
       display: flex;
@@ -477,27 +695,12 @@
     .alert-item.warning { background: #fffbeb; border-color: #fde68a; }
 
     /* Stars & Quick Chips */
-    .star-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 6px 0;
-      border-bottom: 1px dashed var(--border);
-    }
+    .star-row { display: flex; align-items: center; justify-content: space-between; padding: 6px 0; border-bottom: 1px dashed var(--border); }
     .star-row:last-child { border-bottom: none; }
     .stars { display: inline-flex; gap: 3px; }
-    .star-btn {
-      border: none;
-      background: transparent;
-      font-size: 20px;
-      line-height: 1;
-      padding: 1px 2px;
-      color: #cbd5e1;
-      transition: transform 0.08s;
-    }
+    .star-btn { border: none; background: transparent; font-size: 20px; line-height: 1; padding: 1px 2px; color: #cbd5e1; transition: transform 0.08s; }
     .star-btn.filled { color: #f59e0b; }
     .star-btn:hover { transform: scale(1.15); }
-
     .chip-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
     .chip {
       border: 1px solid var(--border-strong);
@@ -507,9 +710,8 @@
       padding: 4px 10px;
       font-size: 11.5px;
       font-weight: 500;
-      transition: background 0.12s, border-color 0.12s;
     }
-    .chip:hover { background: var(--primary-soft); border-color: #a5b4fc; color: var(--primary); }
+    .chip:hover { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
 
     .eval-item {
       border: 1px solid var(--border);
@@ -519,24 +721,14 @@
       margin-bottom: 10px;
     }
     .eval-meta { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
-    .eval-scores { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; font-size: 12px; color: var(--text-secondary); }
+    .eval-scores { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 8px; font-size: 12px; color: var(--text-secondary); }
     .eval-score-pill { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 2px 7px; font-weight: 600; }
 
-    /* Empty state */
-    .empty-state {
-      text-align: center;
-      padding: 36px 20px;
-      color: var(--text-muted);
-    }
+    .empty-state { text-align: center; padding: 34px 20px; color: var(--text-muted); }
     .empty-state h4 { color: var(--text-secondary); font-size: 15px; margin-bottom: 6px; }
-    .empty-state p { font-size: 13px; margin-bottom: 14px; }
+    .empty-state p { font-size: 13px; margin-bottom: 13px; }
 
-    /* Settings Actions */
-    .data-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-    }
+    .data-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
     .data-box {
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
@@ -552,8 +744,7 @@
 
     /* Modal */
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
+      position: fixed; inset: 0;
       background: rgba(15, 23, 42, 0.45);
       backdrop-filter: blur(2px);
       display: none;
@@ -566,7 +757,7 @@
     .modal {
       background: var(--surface);
       border-radius: var(--radius);
-      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.22);
+      box-shadow: 0 22px 50px rgba(15, 23, 42, 0.24);
       width: 100%;
       max-width: 520px;
       max-height: 92vh;
@@ -574,35 +765,21 @@
       border: 1px solid var(--border);
     }
     .modal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 15px 18px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 18px;
       border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
+      position: sticky; top: 0;
       background: var(--surface);
       z-index: 2;
     }
     .modal-head h3 { font-size: 15px; font-weight: 700; }
-    .modal-close {
-      border: none;
-      background: transparent;
-      width: 30px;
-      height: 30px;
-      border-radius: 7px;
-      font-size: 18px;
-      color: var(--text-muted);
-    }
+    .modal-close { border: none; background: transparent; width: 30px; height: 30px; border-radius: 7px; font-size: 19px; color: var(--text-muted); }
     .modal-close:hover { background: var(--surface-alt); color: var(--text); }
     .modal-body { padding: 16px 18px; }
     .modal-foot {
       padding: 12px 18px;
       border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-      flex-wrap: wrap;
+      display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap;
       background: var(--surface-alt);
     }
 
@@ -620,50 +797,26 @@
       overflow-y: auto;
     }
 
-    /* Toast */
-    .toast-wrap {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      z-index: 200;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      pointer-events: none;
-    }
-    .toast {
-      background: #0f172a;
-      color: #fff;
-      padding: 10px 15px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 500;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.25);
-      animation: toastIn 0.2s ease;
-    }
+    .toast-wrap { position: fixed; bottom: 20px; right: 20px; z-index: 200; display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
+    .toast { background: #0f172a; color: #fff; padding: 10px 15px; border-radius: 10px; font-size: 13px; font-weight: 500; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.25); animation: toastIn 0.18s ease; }
     .toast.success { background: #15803d; }
     .toast.error { background: #b91c1c; }
     @keyframes toastIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
     .divider { height: 1px; background: var(--border); margin: 14px 0; }
     .pay-history-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 10px;
-      border-radius: 8px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      font-size: 12px;
-      margin-bottom: 6px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 8px 10px; border-radius: 8px; background: var(--surface-alt); border: 1px solid var(--border);
+      font-size: 12px; margin-bottom: 6px;
     }
 
     @media (max-width: 640px) {
       .main { padding: 12px; }
       .header-inner { padding: 10px 12px 0; }
-      .kpi-value { font-size: 20px; }
-      .nav-tab { padding: 9px 11px; font-size: 12.5px; }
+      .kpi-value { font-size: 19px; }
+      .nav-tab { padding: 9px 10px; font-size: 12.5px; }
+      .theme-bar { padding: 4px 7px; gap: 5px; }
+      .theme-dot { width: 17px; height: 17px; }
     }
   </style>
 </head>
@@ -674,61 +827,70 @@
     <div class="header-inner">
       <div class="header-top">
         <div class="brand">
-          <div class="brand-icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
-              <path d="M6 12v5c3 3 9 3 12 0v-5"/>
-            </svg>
-          </div>
+          <div class="brand-icon" id="brandIcon" aria-hidden="true"></div>
           <div>
             <div class="brand-title">Ms. Jannie Class Tracker</div>
-            <div class="brand-sub">Attendance · Tuition (VND) · Student Evaluations</div>
+            <div class="brand-sub" id="brandSub">Theme: Beely Yellow · Attendance · Roster · Tuition</div>
           </div>
         </div>
 
-        <div class="month-switcher" title="Switch active month">
-          <button type="button" id="btnPrevMonth" aria-label="Previous month">&lsaquo;</button>
-          <span class="month-label" id="lblActiveMonth" title="Click to jump to current month"></span>
-          <button type="button" id="btnNextMonth" aria-label="Next month">&rsaquo;</button>
+        <div class="header-controls">
+          <div class="theme-bar" id="headerThemeBar" role="group" aria-label="Color theme switcher"></div>
+
+          <div class="month-switcher" title="Switch active month">
+            <button type="button" id="btnPrevMonth" aria-label="Previous month">&lsaquo;</button>
+            <span class="month-label" id="lblActiveMonth" title="Click to jump to current month"></span>
+            <button type="button" id="btnNextMonth" aria-label="Next month">&rsaquo;</button>
+          </div>
         </div>
       </div>
 
       <nav class="nav-tabs" role="tablist">
         <button type="button" class="nav-tab active" data-tab="dashboard">Dashboard</button>
         <button type="button" class="nav-tab" data-tab="attendance">Attendance</button>
+        <button type="button" class="nav-tab" data-tab="students">Students</button>
         <button type="button" class="nav-tab" data-tab="tuition">Tuition &amp; Summary</button>
-        <button type="button" class="nav-tab" data-tab="evaluations">Evaluations &amp; Feedback</button>
-        <button type="button" class="nav-tab" data-tab="settings">Classes &amp; Settings</button>
+        <button type="button" class="nav-tab" data-tab="evaluations">Evaluations</button>
+        <button type="button" class="nav-tab" data-tab="settings">Settings</button>
       </nav>
     </div>
   </header>
 
   <main class="main">
     <div id="sampleBanner" class="sample-banner" style="display:none;">
-      <span><strong>Sample data loaded:</strong> Explore all tabs with pre-filled classes, attendance, payments, and reviews.</span>
+      <span><strong>Sample data loaded:</strong> Try switching color themes above, view students by Grade, or tick days 1–31 in Attendance.</span>
       <button type="button" class="btn btn-sm" id="btnBannerClearSample">Clear Sample Data</button>
     </div>
 
-    <!-- A. Dashboard -->
     <section id="tab-dashboard" class="tab-pane active"></section>
-
-    <!-- B. Attendance -->
     <section id="tab-attendance" class="tab-pane"></section>
-
-    <!-- C. Tuition & Summary -->
+    <section id="tab-students" class="tab-pane"></section>
     <section id="tab-tuition" class="tab-pane"></section>
-
-    <!-- D. Evaluations & Feedback -->
     <section id="tab-evaluations" class="tab-pane"></section>
-
-    <!-- E. Classes & Settings -->
     <section id="tab-settings" class="tab-pane"></section>
   </main>
 
-  <!-- Hidden file input for JSON import -->
+  <!-- Grade / Level Presets for Class & Student modals -->
+  <datalist id="gradePresets">
+    <option value="Preschool"></option>
+    <option value="Grade 1"></option>
+    <option value="Grade 2"></option>
+    <option value="Grade 3"></option>
+    <option value="Grade 4"></option>
+    <option value="Grade 5"></option>
+    <option value="Grade 6"></option>
+    <option value="Grade 7"></option>
+    <option value="Grade 8"></option>
+    <option value="Grade 9"></option>
+    <option value="Grade 10"></option>
+    <option value="Grade 11"></option>
+    <option value="Grade 12"></option>
+    <option value="Adult"></option>
+  </datalist>
+
   <input type="file" id="jsonImportInput" accept=".json,application/json" style="display:none;" />
 
-  <!-- Modal Container -->
+  <!-- Modal -->
   <div class="modal-backdrop" id="modalBackdrop">
     <div class="modal" id="modalBox" role="dialog" aria-modal="true">
       <div class="modal-head">
@@ -740,7 +902,7 @@
     </div>
   </div>
 
-  <!-- Toast Container -->
+  <!-- Toast -->
   <div class="toast-wrap" id="toastWrap"></div>
 
   <script>
@@ -748,7 +910,8 @@
     'use strict';
 
     const STORAGE_KEY = 'ms_jannie_class_tracker_v1';
-    const DATA_VERSION = 1;
+    const THEME_KEY = 'ms_jannie_theme_v1';
+    const DATA_VERSION = 2;
     const STATUS_CYCLE = ['', 'P', 'A', 'E', 'L'];
     const STATUS_LABELS = { P: 'Present', A: 'Absent', E: 'Excused', L: 'Late' };
     const QUICK_CHIPS = [
@@ -767,74 +930,114 @@
     ];
     const DOW_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
+    const THEMES = [
+      {
+        id: 'kitty',
+        name: 'Hello Kitty Pink',
+        vi: 'Hồng HelloKitty',
+        swatch: '#ec4899',
+        bar: ['#fff1f5', '#fbcfe8', '#ec4899'],
+        icon: '<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.5"/><path d="M9.5 11.5C7 9.5 3.5 8 3 11.5S6.5 15 9.5 12.5"/><path d="M14.5 11.5C17 9.5 20.5 8 21 11.5S17.5 15 14.5 12.5"/></svg>'
+      },
+      {
+        id: 'cinnamoroll',
+        name: 'Cinnamoroll Blue',
+        vi: 'Xanh lam Cinnamoroll',
+        swatch: '#0ea5e9',
+        bar: ['#eff8ff', '#bae6fd', '#0ea5e9'],
+        icon: '<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>'
+      },
+      {
+        id: 'kuromi',
+        name: 'Kuromi Purple',
+        vi: 'Tím Kuromi',
+        swatch: '#7c3aed',
+        bar: ['#f5f3ff', '#c4b5fd', '#7c3aed'],
+        icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg>'
+      },
+      {
+        id: 'beely',
+        name: 'Beely Yellow',
+        vi: 'Vàng Beely',
+        swatch: '#f59e0b',
+        bar: ['#fefce8', '#fde68a', '#f59e0b'],
+        icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><circle cx="12" cy="12" r="2.2"/></svg>'
+      },
+      {
+        id: 'matcha',
+        name: 'Matcha Green',
+        vi: 'Xanh Matcha',
+        swatch: '#16a34a',
+        bar: ['#f0fdf4', '#bbf7d0', '#16a34a'],
+        icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>'
+      },
+      {
+        id: 'indigo',
+        name: 'Classic Indigo',
+        vi: 'Xanh Indigo',
+        swatch: '#4f46e5',
+        bar: ['#f4f6fb', '#c7d2fe', '#4f46e5'],
+        icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>'
+      }
+    ];
+
     // ===================== UTILITIES =====================
     const el = (id) => document.getElementById(id);
     const esc = (v) => String(v == null ? '' : v)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;')
-      .replace(/'/g, '&#39;');
-
-    function uid(prefix) {
-      return prefix + '_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-    }
-
-    function pad2(n) { return n < 10 ? '0' + n : String(n); }
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    const uid = (p) => p + '_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+    const pad2 = (n) => (n < 10 ? '0' + n : String(n));
 
     function todayYMD() {
       const d = new Date();
       return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
     }
-
     function curYM() {
       const d = new Date();
       return d.getFullYear() + '-' + pad2(d.getMonth() + 1);
     }
-
     function shiftYM(ym, delta) {
       const [y, m] = ym.split('-').map(Number);
       const d = new Date(y, m - 1 + delta, 1);
       return d.getFullYear() + '-' + pad2(d.getMonth() + 1);
     }
-
+    function getDaysInMonth(ym) {
+      const [y, m] = ym.split('-').map(Number);
+      return new Date(y, m, 0).getDate();
+    }
+    function getMonthCalendarDates(ym) {
+      const total = getDaysInMonth(ym);
+      const arr = [];
+      for (let i = 1; i <= total; i++) arr.push(ym + '-' + pad2(i));
+      return arr;
+    }
     function formatMonthLabel(ym) {
       const [y, m] = ym.split('-').map(Number);
       return MONTH_NAMES[m - 1] + ' ' + y;
     }
-
     function getDayInfo(dateStr) {
       const [y, m, d] = dateStr.split('-').map(Number);
-      const dt = new Date(y, m - 1, d);
-      return { day: pad2(d), dow: DOW_SHORT[dt.getDay()] };
+      const dowIdx = new Date(y, m - 1, d).getDay();
+      return { day: pad2(d), dow: DOW_SHORT[dowIdx], isWeekend: dowIdx === 0 || dowIdx === 6 };
     }
-
     function formatVND(amount) {
-      const n = Math.round(Number(amount) || 0);
-      return n.toLocaleString('en-US') + ' VND';
+      return Math.round(Number(amount) || 0).toLocaleString('en-US') + ' VND';
     }
-
     function formatNum(n) {
-      return (Math.round(Number(n) || 0)).toLocaleString('en-US');
+      return Math.round(Number(n) || 0).toLocaleString('en-US');
     }
-
     function csvCell(val) {
-      const s = String(val == null ? '' : val).replace(/"/g, '""');
-      return '"' + s + '"';
+      return '"' + String(val == null ? '' : val).replace(/"/g, '""') + '"';
     }
-
     function downloadFile(filename, content, mime) {
       const blob = new Blob([content], { type: mime });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
+      a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
-
     function toast(message, type) {
       const wrap = el('toastWrap');
       const div = document.createElement('div');
@@ -842,36 +1045,80 @@
       div.textContent = message;
       wrap.appendChild(div);
       setTimeout(() => {
-        div.style.opacity = '0';
-        div.style.transition = 'opacity 0.25s';
+        div.style.opacity = '0'; div.style.transition = 'opacity 0.25s';
         setTimeout(() => div.remove(), 260);
       }, 2400);
     }
-
     function copyText(text, successMsg) {
       const fallback = () => {
         const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        try {
-          document.execCommand('copy');
-          toast(successMsg || 'Copied to clipboard', 'success');
-        } catch (err) {
-          toast('Could not copy automatically. Please select and copy manually.', 'error');
-        }
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); toast(successMsg || 'Copied', 'success'); }
+        catch (err) { toast('Could not copy automatically.', 'error'); }
         document.body.removeChild(ta);
       };
       if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text).then(
-          () => toast(successMsg || 'Copied to clipboard', 'success'),
-          fallback
-        );
-      } else {
-        fallback();
-      }
+        navigator.clipboard.writeText(text).then(() => toast(successMsg || 'Copied', 'success'), fallback);
+      } else fallback();
+    }
+
+    // ===================== THEME ENGINE =====================
+    function getThemeObj(id) {
+      return THEMES.find(t => t.id === id) || THEMES[3]; // default beely
+    }
+    let currentTheme = (function () {
+      const saved = localStorage.getItem(THEME_KEY);
+      return THEMES.some(t => t.id === saved) ? saved : 'beely';
+    })();
+
+    function applyTheme(themeId, announce) {
+      const t = getThemeObj(themeId);
+      currentTheme = t.id;
+      document.documentElement.setAttribute('data-theme', t.id);
+      try { localStorage.setItem(THEME_KEY, t.id); } catch (e) {}
+      el('brandIcon').innerHTML = t.icon;
+      el('brandSub').textContent = t.name + ' · Attendance (1–31) · Roster · Tuition';
+      renderHeaderThemeBar();
+      if (ui.activeTab === 'settings') renderSettings();
+      if (announce) toast('Theme changed to ' + t.name, 'success');
+    }
+
+    function renderHeaderThemeBar() {
+      const bar = el('headerThemeBar');
+      bar.innerHTML = THEMES.map(t =>
+        `<button type="button" class="theme-dot ${t.id === currentTheme ? 'active' : ''}"
+          style="background:${t.swatch};" data-set-theme="${t.id}"
+          title="${esc(t.name)} (${esc(t.vi)})" aria-label="${esc(t.name)}"></button>`
+      ).join('');
+      bar.querySelectorAll('[data-set-theme]').forEach(btn => {
+        btn.addEventListener('click', () => applyTheme(btn.dataset.setTheme, true));
+      });
+    }
+
+    // ===================== GRADE HELPERS =====================
+    function getStudentGrade(stu, cls) {
+      const s = stu && stu.grade ? String(stu.grade).trim() : '';
+      const c = cls && cls.grade ? String(cls.grade).trim() : '';
+      return s || c || 'Unassigned';
+    }
+
+    function gradeSortRank(grade) {
+      const g = String(grade || '').toLowerCase().trim();
+      if (!g || g === 'unassigned') return 999;
+      if (g.includes('preschool') || g.includes('kinder') || g.includes('mầm')) return 0;
+      const m = g.match(/grade\s*(\d+)/i);
+      if (m) return 10 + parseInt(m[1], 10);
+      if (g.includes('teen')) return 25;
+      if (g.includes('adult') || g.includes('university')) return 30;
+      return 50;
+    }
+
+    function sortGradeNames(names) {
+      return Array.from(new Set(names)).sort((a, b) => {
+        const ra = gradeSortRank(a), rb = gradeSortRank(b);
+        return ra !== rb ? ra - rb : a.localeCompare(b);
+      });
     }
 
     // ===================== SAMPLE DATA =====================
@@ -892,71 +1139,47 @@
       const ym = curYM();
       const prevYM = shiftYM(ym, -1);
       const today = todayYMD();
-      const d = (monthStr, dayNum) => monthStr + '-' + pad2(dayNum);
+      const d = (monthStr, dayNum) => monthStr + '-' + pad2(Math.min(dayNum, getDaysInMonth(monthStr)));
 
       const classes = [
-        {
-          id: 'cls_beegin',
-          name: 'Bee-gin (Starters)',
-          schedule: 'Tue & Thu · 18:00–19:30',
-          billingMode: 'per_session',
-          includeAbsentInBilling: false,
-          defaultRate: 150000,
-          packageSize: 12,
-          archived: false
-        },
-        {
-          id: 'cls_beelieve',
-          name: 'Bee-lieve (Movers)',
-          schedule: 'Mon & Wed · 18:00–19:30',
-          billingMode: 'prepaid',
-          includeAbsentInBilling: false,
-          defaultRate: 160000,
-          packageSize: 12,
-          archived: false
-        },
-        {
-          id: 'cls_commk16',
-          name: 'Basic Communication K16',
-          schedule: 'Sat & Sun · 09:00–10:30',
-          billingMode: 'per_session',
-          includeAbsentInBilling: true,
-          defaultRate: 200000,
-          packageSize: 16,
-          archived: false
-        }
+        { id: 'cls_beegin', name: 'Bee-gin (Starters)', grade: 'Grade 1', schedule: 'Tue & Thu · 18:00–19:30', billingMode: 'per_session', includeAbsentInBilling: false, defaultRate: 150000, packageSize: 12, archived: false },
+        { id: 'cls_beelieve', name: 'Bee-lieve (Movers)', grade: 'Grade 3', schedule: 'Mon & Wed · 18:00–19:30', billingMode: 'prepaid', includeAbsentInBilling: false, defaultRate: 160000, packageSize: 12, archived: false },
+        { id: 'cls_beeyond', name: 'Bee-yond (Flyers)', grade: 'Grade 5', schedule: 'Fri · 18:00–19:30', billingMode: 'per_session', includeAbsentInBilling: false, defaultRate: 170000, packageSize: 12, archived: false },
+        { id: 'cls_commk16', name: 'Basic Communication K16', grade: 'Adult', schedule: 'Sat & Sun · 09:00–10:30', billingMode: 'per_session', includeAbsentInBilling: true, defaultRate: 200000, packageSize: 16, archived: false }
       ];
 
       const students = [
-        // Bee-gin (Starters)
-        { id: 'stu_bg1', classId: 'cls_beegin', fullName: 'Nguyễn Minh An', nickname: 'Leo', parentName: 'Chị Hương', parentPhone: '0912345101', startDate: d(prevYM, 1), customRate: null, packagePurchased: 12, status: 'active' },
-        { id: 'stu_bg2', classId: 'cls_beegin', fullName: 'Trần Bảo Ngọc', nickname: 'Mia', parentName: 'Chị Lan', parentPhone: '0987654202', startDate: d(prevYM, 1), customRate: null, packagePurchased: 12, status: 'active' },
-        { id: 'stu_bg3', classId: 'cls_beegin', fullName: 'Phạm Gia Huy', nickname: 'Ben', parentName: 'Anh Tuấn', parentPhone: '0904111303', startDate: d(prevYM, 1), customRate: null, packagePurchased: 12, status: 'active' },
-        { id: 'stu_bg4', classId: 'cls_beegin', fullName: 'Lê Thảo Vy', nickname: 'Chloe', parentName: 'Chị Mai', parentPhone: '0936222404', startDate: d(prevYM, 1), customRate: 140000, packagePurchased: 12, status: 'active' },
-        { id: 'stu_bg5', classId: 'cls_beegin', fullName: 'Hoàng Đức Anh', nickname: 'Max', parentName: 'Anh Dũng', parentPhone: '0978333505', startDate: d(prevYM, 1), customRate: null, packagePurchased: 12, status: 'active' },
+        { id: 'stu_bg1', classId: 'cls_beegin', grade: 'Grade 1', fullName: 'Nguyễn Minh An', nickname: 'Leo', parentName: 'Chị Hương', parentPhone: '0912345101', startDate: d(prevYM, 1), customRate: null, packagePurchased: 12, status: 'active' },
+        { id: 'stu_bg2', classId: 'cls_beegin', grade: 'Grade 1', fullName: 'Trần Bảo Ngọc', nickname: 'Mia', parentName: 'Chị Lan', parentPhone: '0987654202', startDate: d(prevYM, 1), customRate: null, packagePurchased: 12, status: 'active' },
+        { id: 'stu_bg3', classId: 'cls_beegin', grade: 'Grade 2', fullName: 'Phạm Gia Huy', nickname: 'Ben', parentName: 'Anh Tuấn', parentPhone: '0904111303', startDate: d(prevYM, 1), customRate: null, packagePurchased: 12, status: 'active' },
+        { id: 'stu_bg4', classId: 'cls_beegin', grade: 'Grade 2', fullName: 'Lê Thảo Vy', nickname: 'Chloe', parentName: 'Chị Mai', parentPhone: '0936222404', startDate: d(prevYM, 1), customRate: 140000, packagePurchased: 12, status: 'active' },
+        { id: 'stu_bg5', classId: 'cls_beegin', grade: 'Grade 1', fullName: 'Hoàng Đức Anh', nickname: 'Max', parentName: 'Anh Dũng', parentPhone: '0978333505', startDate: d(prevYM, 1), customRate: null, packagePurchased: 12, status: 'active' },
 
-        // Bee-lieve (Movers) - Prepaid
-        { id: 'stu_bl1', classId: 'cls_beelieve', fullName: 'Đặng Khánh Linh', nickname: 'Anna', parentName: 'Chị Phương', parentPhone: '0915444606', startDate: d(prevYM, 1), customRate: null, packagePurchased: 12, status: 'active' },
-        { id: 'stu_bl2', classId: 'cls_beelieve', fullName: 'Vũ Quốc Bảo', nickname: 'Kevin', parentName: 'Anh Hùng', parentPhone: '0948555707', startDate: d(prevYM, 1), customRate: null, packagePurchased: 12, status: 'active' },
-        { id: 'stu_bl3', classId: 'cls_beelieve', fullName: 'Bùi Ngọc Hà', nickname: 'Sophie', parentName: 'Chị Trang', parentPhone: '0969666808', startDate: d(prevYM, 1), customRate: null, packagePurchased: 12, status: 'active' },
-        { id: 'stu_bl4', classId: 'cls_beelieve', fullName: 'Đỗ Hải Nam', nickname: 'Lucas', parentName: 'Chị Thảo', parentPhone: '0902777909', startDate: d(prevYM, 1), customRate: null, packagePurchased: 12, status: 'active' },
+        { id: 'stu_bl1', classId: 'cls_beelieve', grade: 'Grade 3', fullName: 'Đặng Khánh Linh', nickname: 'Anna', parentName: 'Chị Phương', parentPhone: '0915444606', startDate: d(prevYM, 1), customRate: null, packagePurchased: 12, status: 'active' },
+        { id: 'stu_bl2', classId: 'cls_beelieve', grade: 'Grade 3', fullName: 'Vũ Quốc Bảo', nickname: 'Kevin', parentName: 'Anh Hùng', parentPhone: '0948555707', startDate: d(prevYM, 1), customRate: null, packagePurchased: 12, status: 'active' },
+        { id: 'stu_bl3', classId: 'cls_beelieve', grade: 'Grade 4', fullName: 'Bùi Ngọc Hà', nickname: 'Sophie', parentName: 'Chị Trang', parentPhone: '0969666808', startDate: d(prevYM, 1), customRate: null, packagePurchased: 12, status: 'active' },
+        { id: 'stu_bl4', classId: 'cls_beelieve', grade: 'Grade 4', fullName: 'Đỗ Hải Nam', nickname: 'Lucas', parentName: 'Chị Thảo', parentPhone: '0902777909', startDate: d(prevYM, 1), customRate: null, packagePurchased: 12, status: 'active' },
 
-        // Basic Communication K16
-        { id: 'stu_k1', classId: 'cls_commk16', fullName: 'Nguyễn Thị Thu', nickname: 'Jenny', parentName: 'Self', parentPhone: '0981888111', startDate: d(prevYM, 1), customRate: null, packagePurchased: 16, status: 'active' },
-        { id: 'stu_k2', classId: 'cls_commk16', fullName: 'Trần Quang Minh', nickname: 'David', parentName: 'Self', parentPhone: '0913999222', startDate: d(prevYM, 1), customRate: null, packagePurchased: 16, status: 'active' },
-        { id: 'stu_k3', classId: 'cls_commk16', fullName: 'Lý Hoài Phương', nickname: 'Grace', parentName: 'Self', parentPhone: '0934123333', startDate: d(prevYM, 1), customRate: null, packagePurchased: 16, status: 'active' },
-        { id: 'stu_k4', classId: 'cls_commk16', fullName: 'Ngô Văn Tùng', nickname: 'Tony', parentName: 'Self', parentPhone: '0975234444', startDate: d(prevYM, 1), customRate: null, packagePurchased: 16, status: 'active' }
+        { id: 'stu_by1', classId: 'cls_beeyond', grade: 'Grade 5', fullName: 'Trương Minh Châu', nickname: 'Lily', parentName: 'Chị Hằng', parentPhone: '0916111222', startDate: d(prevYM, 1), customRate: null, packagePurchased: 12, status: 'active' },
+        { id: 'stu_by2', classId: 'cls_beeyond', grade: 'Grade 5', fullName: 'Đinh Tuấn Kiệt', nickname: 'Alex', parentName: 'Anh Minh', parentPhone: '0983222333', startDate: d(prevYM, 1), customRate: null, packagePurchased: 12, status: 'active' },
+        { id: 'stu_by3', classId: 'cls_beeyond', grade: 'Grade 6', fullName: 'Phan Thanh Mai', nickname: 'Sunny', parentName: 'Chị Nga', parentPhone: '0945333444', startDate: d(prevYM, 1), customRate: null, packagePurchased: 12, status: 'active' },
+
+        { id: 'stu_k1', classId: 'cls_commk16', grade: 'Adult', fullName: 'Nguyễn Thị Thu', nickname: 'Jenny', parentName: 'Self', parentPhone: '0981888111', startDate: d(prevYM, 1), customRate: null, packagePurchased: 16, status: 'active' },
+        { id: 'stu_k2', classId: 'cls_commk16', grade: 'Adult', fullName: 'Trần Quang Minh', nickname: 'David', parentName: 'Self', parentPhone: '0913999222', startDate: d(prevYM, 1), customRate: null, packagePurchased: 16, status: 'active' },
+        { id: 'stu_k3', classId: 'cls_commk16', grade: 'Adult', fullName: 'Lý Hoài Phương', nickname: 'Grace', parentName: 'Self', parentPhone: '0934123333', startDate: d(prevYM, 1), customRate: null, packagePurchased: 16, status: 'active' }
       ];
 
-      const bgDates = [d(ym, 1), d(ym, 3), d(ym, 8), d(ym, 10), d(ym, 15), d(ym, 17)];
-      const blPrevDates = [d(prevYM, 4), d(prevYM, 6), d(prevYM, 11), d(prevYM, 13), d(prevYM, 18), d(prevYM, 20)];
-      const blDates = [d(ym, 2), d(ym, 7), d(ym, 9), d(ym, 14), d(ym, 16)];
-      const kDates = [d(ym, 5), d(ym, 6), d(ym, 12), d(ym, 13)];
+      const bgDates = Array.from(new Set([d(ym, 1), d(ym, 3), d(ym, 8), d(ym, 10), d(ym, 15), d(ym, 17)])).sort();
+      const blPrevDates = Array.from(new Set([d(prevYM, 4), d(prevYM, 6), d(prevYM, 11), d(prevYM, 13), d(prevYM, 18), d(prevYM, 20)])).sort();
+      const blDates = Array.from(new Set([d(ym, 2), d(ym, 7), d(ym, 9), d(ym, 14), d(ym, 16)])).sort();
+      const byDates = Array.from(new Set([d(ym, 4), d(ym, 11), d(ym, 18)])).sort();
+      const kDates = Array.from(new Set([d(ym, 5), d(ym, 6), d(ym, 12), d(ym, 13)])).sort();
 
       const sessions = {
         ['cls_beegin__' + ym]: bgDates,
         ['cls_beelieve__' + prevYM]: blPrevDates,
         ['cls_beelieve__' + ym]: blDates,
+        ['cls_beeyond__' + ym]: byDates,
         ['cls_commk16__' + ym]: kDates
       };
 
@@ -965,7 +1188,6 @@
         attendance[cid + '__' + dt + '__' + sid] = { status: st, note: note || '' };
       };
 
-      // Bee-gin
       const bgMap = {
         stu_bg1: ['P', 'P', 'P', 'L', 'P', 'P'],
         stu_bg2: ['P', 'P', 'E', 'P', 'P', 'P'],
@@ -973,93 +1195,53 @@
         stu_bg4: ['P', 'P', 'P', 'P', 'P', 'P'],
         stu_bg5: ['L', 'P', 'P', 'E', 'A', 'P']
       };
-      Object.entries(bgMap).forEach(([sid, arr]) => {
-        bgDates.forEach((dt, i) => setA('cls_beegin', dt, sid, arr[i]));
-      });
-      setA('cls_beegin', d(ym, 10), 'stu_bg1', 'L', 'Arrived 10 mins late (traffic)');
-      setA('cls_beegin', d(ym, 8), 'stu_bg2', 'E', 'Family trip — parent informed');
+      Object.entries(bgMap).forEach(([sid, arr]) => bgDates.forEach((dt, i) => setA('cls_beegin', dt, sid, arr[i] || 'P')));
+      setA('cls_beegin', bgDates[3] || bgDates[0], 'stu_bg1', 'L', 'Arrived 10 mins late (traffic)');
+      setA('cls_beegin', bgDates[2] || bgDates[0], 'stu_bg2', 'E', 'Family trip — parent informed');
 
-      // Bee-lieve previous + current month (so stu_bl1 has 11 used -> 1 left, stu_bl3 has 10 used -> 2 left)
-      const blPrevMap = {
-        stu_bl1: ['P', 'P', 'P', 'P', 'P', 'P'], // 6
-        stu_bl2: ['P', 'P', 'E', 'P', 'A', 'P'], // 4
-        stu_bl3: ['P', 'P', 'P', 'L', 'P', 'P'], // 6
-        stu_bl4: ['P', 'A', 'E', 'P', 'P', 'E']  // 3
-      };
-      Object.entries(blPrevMap).forEach(([sid, arr]) => {
-        blPrevDates.forEach((dt, i) => setA('cls_beelieve', dt, sid, arr[i]));
-      });
-      const blCurMap = {
-        stu_bl1: ['P', 'P', 'P', 'L', 'P'], // +5 = 11 used (1 left!)
-        stu_bl2: ['P', 'P', 'P', 'P', 'E'], // +4 = 8 used (4 left)
-        stu_bl3: ['P', 'P', 'A', 'P', 'P'], // +4 = 10 used (2 left!)
-        stu_bl4: ['P', 'P', 'P', 'P', 'P']  // +5 = 8 used (4 left)
-      };
-      Object.entries(blCurMap).forEach(([sid, arr]) => {
-        blDates.forEach((dt, i) => setA('cls_beelieve', dt, sid, arr[i]));
-      });
-      setA('cls_beelieve', d(ym, 14), 'stu_bl1', 'L', 'Rain delay');
+      const blPrevMap = { stu_bl1: ['P','P','P','P','P','P'], stu_bl2: ['P','P','E','P','A','P'], stu_bl3: ['P','P','P','L','P','P'], stu_bl4: ['P','A','E','P','P','E'] };
+      Object.entries(blPrevMap).forEach(([sid, arr]) => blPrevDates.forEach((dt, i) => setA('cls_beelieve', dt, sid, arr[i] || 'P')));
+      const blCurMap = { stu_bl1: ['P','P','P','L','P'], stu_bl2: ['P','P','P','P','E'], stu_bl3: ['P','P','A','P','P'], stu_bl4: ['P','P','P','P','P'] };
+      Object.entries(blCurMap).forEach(([sid, arr]) => blDates.forEach((dt, i) => setA('cls_beelieve', dt, sid, arr[i] || 'P')));
 
-      // Basic Communication K16
-      const kMap = {
-        stu_k1: ['P', 'P', 'P', 'P'],
-        stu_k2: ['P', 'A', 'P', 'L'],
-        stu_k3: ['P', 'P', 'E', 'P'],
-        stu_k4: ['P', 'A', 'A', 'P']
-      };
-      Object.entries(kMap).forEach(([sid, arr]) => {
-        kDates.forEach((dt, i) => setA('cls_commk16', dt, sid, arr[i]));
-      });
-      setA('cls_commk16', d(ym, 12), 'stu_k3', 'E', 'Work shift — recorded video sent');
+      const byMap = { stu_by1: ['P', 'P', 'P'], stu_by2: ['P', 'L', 'P'], stu_by3: ['P', 'E', 'P'] };
+      Object.entries(byMap).forEach(([sid, arr]) => byDates.forEach((dt, i) => setA('cls_beeyond', dt, sid, arr[i] || 'P')));
+
+      const kMap = { stu_k1: ['P','P','P','P'], stu_k2: ['P','A','P','L'], stu_k3: ['P','P','E','P'] };
+      Object.entries(kMap).forEach(([sid, arr]) => kDates.forEach((dt, i) => setA('cls_commk16', dt, sid, arr[i] || 'P')));
 
       const payments = [
-        { id: 'pay_1', studentId: 'stu_bg1', classId: 'cls_beegin', month: ym, amount: 900000, date: d(ym, 17), method: 'Bank Transfer', note: 'Full payment for December', sessionsAdded: 0 },
+        { id: 'pay_1', studentId: 'stu_bg1', classId: 'cls_beegin', month: ym, amount: 900000, date: d(ym, 17), method: 'Bank Transfer', note: 'Full payment', sessionsAdded: 0 },
         { id: 'pay_2', studentId: 'stu_bg2', classId: 'cls_beegin', month: ym, amount: 450000, date: d(ym, 10), method: 'Cash', note: 'Partial payment (3 sessions)', sessionsAdded: 0 },
-        { id: 'pay_3', studentId: 'stu_bg4', classId: 'cls_beegin', month: ym, amount: 840000, date: d(ym, 16), method: 'Bank Transfer', note: 'Paid in full (sibling discount rate)', sessionsAdded: 0 },
-        { id: 'pay_4', studentId: 'stu_k1', classId: 'cls_commk16', month: ym, amount: 800000, date: d(ym, 13), method: 'Bank Transfer', note: 'December fee settled', sessionsAdded: 0 },
-        { id: 'pay_5', studentId: 'stu_k3', classId: 'cls_commk16', month: ym, amount: 600000, date: d(ym, 14), method: 'Bank Transfer', note: '3 billable sessions', sessionsAdded: 0 }
+        { id: 'pay_3', studentId: 'stu_bg4', classId: 'cls_beegin', month: ym, amount: 840000, date: d(ym, 16), method: 'Bank Transfer', note: 'Paid in full', sessionsAdded: 0 },
+        { id: 'pay_4', studentId: 'stu_by1', classId: 'cls_beeyond', month: ym, amount: 510000, date: d(ym, 18), method: 'Bank Transfer', note: '3 sessions settled', sessionsAdded: 0 },
+        { id: 'pay_5', studentId: 'stu_k1', classId: 'cls_commk16', month: ym, amount: 800000, date: d(ym, 13), method: 'Bank Transfer', note: 'Monthly fee settled', sessionsAdded: 0 }
       ];
 
       const evaluations = [
-        {
-          id: 'eval_1', studentId: 'stu_bg1', classId: 'cls_beegin', date: d(ym, 17),
-          type: 'Monthly Review',
-          scores: { participation: 5, speaking: 4, homework: 4, attitude: 5 },
-          comment: 'Active in class, Clear pronunciation, Consistent progress. Leo speaks in full short sentences confidently!'
-        },
-        {
-          id: 'eval_2', studentId: 'stu_bg3', classId: 'cls_beegin', date: d(ym, 15),
-          type: 'Session Feedback',
-          scores: { participation: 3, speaking: 3, homework: 2, attitude: 4 },
-          comment: 'Good effort today, Review vocabulary at home, Homework incomplete. Please practice Unit 4 flashcards twice this week.'
-        },
-        {
-          id: 'eval_3', studentId: 'stu_bl1', classId: 'cls_beelieve', date: d(ym, 16),
-          type: 'Monthly Review',
-          scores: { participation: 5, speaking: 5, homework: 5, attitude: 5 },
-          comment: 'Great teamwork, Clear pronunciation. Anna is ready for Movers speaking Part 3 storytelling.'
-        },
-        {
-          id: 'eval_4', studentId: 'stu_k2', classId: 'cls_commk16', date: today,
-          type: 'Session Feedback',
-          scores: { participation: 4, speaking: 3, homework: 3, attitude: 4 },
-          comment: 'Needs more speaking practice, Good effort today. Try shadowing the daily podcast for 5 minutes.'
-        }
+        { id: 'eval_1', studentId: 'stu_bg1', classId: 'cls_beegin', date: d(ym, 17), type: 'Monthly Review', scores: { participation: 5, speaking: 4, homework: 4, attitude: 5 }, comment: 'Active in class. Clear pronunciation. Consistent progress!' },
+        { id: 'eval_2', studentId: 'stu_bg3', classId: 'cls_beegin', date: d(ym, 15), type: 'Session Feedback', scores: { participation: 3, speaking: 3, homework: 2, attitude: 4 }, comment: 'Good effort today. Review vocabulary at home. Homework incomplete.' },
+        { id: 'eval_3', studentId: 'stu_bl1', classId: 'cls_beelieve', date: d(ym, 16), type: 'Monthly Review', scores: { participation: 5, speaking: 5, homework: 5, attitude: 5 }, comment: 'Great teamwork. Ready for Movers speaking storytelling.' },
+        { id: 'eval_4', studentId: 'stu_k2', classId: 'cls_commk16', date: today, type: 'Session Feedback', scores: { participation: 4, speaking: 3, homework: 3, attitude: 4 }, comment: 'Needs more speaking practice. Good effort today.' }
       ];
 
-      return {
-        version: DATA_VERSION,
-        isSampleData: true,
-        classes,
-        students,
-        sessions,
-        attendance,
-        payments,
-        evaluations
-      };
+      return { version: DATA_VERSION, isSampleData: true, classes, students, sessions, attendance, payments, evaluations };
     }
 
     // ===================== STATE & PERSISTENCE =====================
+    function normalizeLoaded(parsed) {
+      return {
+        version: DATA_VERSION,
+        isSampleData: Boolean(parsed.isSampleData),
+        classes: Array.isArray(parsed.classes) ? parsed.classes : [],
+        students: Array.isArray(parsed.students) ? parsed.students : [],
+        sessions: parsed.sessions && typeof parsed.sessions === 'object' ? parsed.sessions : {},
+        attendance: parsed.attendance && typeof parsed.attendance === 'object' ? parsed.attendance : {},
+        payments: Array.isArray(parsed.payments) ? parsed.payments : [],
+        evaluations: Array.isArray(parsed.evaluations) ? parsed.evaluations : []
+      };
+    }
+
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -1070,47 +1252,38 @@
         }
         const parsed = JSON.parse(raw);
         if (parsed && Array.isArray(parsed.classes) && Array.isArray(parsed.students)) {
-          return {
-            version: DATA_VERSION,
-            isSampleData: Boolean(parsed.isSampleData),
-            classes: parsed.classes,
-            students: parsed.students,
-            sessions: parsed.sessions && typeof parsed.sessions === 'object' ? parsed.sessions : {},
-            attendance: parsed.attendance && typeof parsed.attendance === 'object' ? parsed.attendance : {},
-            payments: Array.isArray(parsed.payments) ? parsed.payments : [],
-            evaluations: Array.isArray(parsed.evaluations) ? parsed.evaluations : []
-          };
+          return normalizeLoaded(parsed);
         }
-      } catch (e) {
-        console.error('Failed to read localStorage:', e);
-      }
+      } catch (e) { console.error('Failed to read localStorage:', e); }
       const fallback = createSampleData();
       saveStateObj(fallback);
       return fallback;
     }
 
     function saveStateObj(obj) {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(obj));
-      } catch (e) {
-        toast('Storage error: could not save data locally.', 'error');
-      }
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(obj)); }
+      catch (e) { toast('Storage error: could not save locally.', 'error'); }
     }
 
     let state = loadState();
-    function save() {
-      saveStateObj(state);
-    }
+    const save = () => saveStateObj(state);
 
     const ui = {
       activeTab: 'dashboard',
       month: curYM(),
       attClassId: '',
+      attViewMode: 'month', // 'month' (1..30/31) | 'sessions'
       attSearch: '',
-      attFilter: 'all', // all | absent2
+      attFilter: 'all',
+      stuGroupBy: 'grade', // 'grade' | 'class' | 'flat'
+      stuGradeFilter: 'all',
+      stuClassFilter: 'all',
+      stuStatusFilter: 'all',
+      stuSearch: '',
+      collapsedGroups: {},
       tuiClassId: 'all',
       tuiSearch: '',
-      tuiFilter: 'all', // all | unpaid | low
+      tuiFilter: 'all',
       evalClassId: 'all',
       evalStudentId: 'all',
       editingEvalId: null,
@@ -1119,9 +1292,7 @@
       evalFormStudentId: '',
       evalFormDate: todayYMD(),
       evalFormType: 'Session Feedback',
-      evalFormComment: '',
-      setStuClassFilter: 'all',
-      setStuSearch: ''
+      evalFormComment: ''
     };
 
     // ===================== DATA HELPERS =====================
@@ -1148,6 +1319,23 @@
       else state.sessions[key] = uniq;
     }
 
+    // Union of explicitly scheduled dates + any date in ym with a marked attendance entry
+    function getMonthActiveDates(classId, ym) {
+      const set = new Set(getClassSessions(classId, ym));
+      const clsPrefix = classId + '__';
+      const monthPrefix = clsPrefix + ym + '-';
+      Object.keys(state.attendance).forEach(k => {
+        if (k.startsWith(monthPrefix)) {
+          const rec = state.attendance[k];
+          if (rec && rec.status) {
+            const dt = k.slice(clsPrefix.length, clsPrefix.length + 10);
+            if (/^\d{4}-\d{2}-\d{2}$/.test(dt)) set.add(dt);
+          }
+        }
+      });
+      return Array.from(set).sort();
+    }
+
     function getAtt(classId, date, studentId) {
       return state.attendance[classId + '__' + date + '__' + studentId] || { status: '', note: '' };
     }
@@ -1165,7 +1353,7 @@
     }
 
     function calcMonthAttStats(classId, studentId, ym) {
-      const dates = getClassSessions(classId, ym);
+      const dates = getMonthActiveDates(classId, ym);
       let p = 0, a = 0, e = 0, l = 0, marked = 0, billable = 0;
       const cls = getClass(classId);
       dates.forEach(dt => {
@@ -1210,15 +1398,13 @@
         const needsRenewal = remaining <= 2;
         const due = needsRenewal ? Math.max(pkgFee, paid) : paid;
         const balance = Math.max(0, due - paid);
-        let status = 'Active', badge = 'badge-green';
+        let status = 'Active (' + remaining + ' left)', badge = 'badge-green';
         if (remaining <= 0) { status = 'Expired (' + remaining + ')'; badge = 'badge-red'; }
         else if (remaining <= 2) { status = 'Low (' + remaining + ' left)'; badge = 'badge-amber'; }
-        else { status = 'Active (' + remaining + ' left)'; badge = 'badge-green'; }
         return {
           mode: 'prepaid', stu, cls, att, rate,
           purchased, usedTotal, remaining, pkgFee, needsRenewal,
-          billableSessions: att.billable,
-          due, paid, balance, status, badge, lastDate, lastNotes, monthPayments
+          billableSessions: att.billable, due, paid, balance, status, badge, lastDate, lastNotes, monthPayments
         };
       } else {
         const due = att.billable * rate;
@@ -1229,30 +1415,19 @@
         else if (due > 0 && paid === 0) { status = 'Unpaid'; badge = 'badge-red'; }
         return {
           mode: 'per_session', stu, cls, att, rate,
-          billableSessions: att.billable,
-          due, paid, balance, status, badge, lastDate, lastNotes, monthPayments
+          billableSessions: att.billable, due, paid, balance, status, badge, lastDate, lastNotes, monthPayments
         };
       }
     }
 
     function ensureSelectedClasses() {
       const actives = activeClasses();
-      if (!actives.some(c => c.id === ui.attClassId)) {
-        ui.attClassId = actives.length ? actives[0].id : '';
-      }
-      if (ui.tuiClassId !== 'all' && !state.classes.some(c => c.id === ui.tuiClassId)) {
-        ui.tuiClassId = 'all';
-      }
-      if (ui.evalClassId !== 'all' && !state.classes.some(c => c.id === ui.evalClassId)) {
-        ui.evalClassId = 'all';
-      }
-      if (!state.classes.some(c => c.id === ui.evalFormClassId)) {
-        ui.evalFormClassId = actives.length ? actives[0].id : '';
-      }
-      const classStudents = state.students.filter(s => s.classId === ui.evalFormClassId && s.status === 'active');
-      if (!classStudents.some(s => s.id === ui.evalFormStudentId)) {
-        ui.evalFormStudentId = classStudents.length ? classStudents[0].id : '';
-      }
+      if (!actives.some(c => c.id === ui.attClassId)) ui.attClassId = actives.length ? actives[0].id : '';
+      if (ui.tuiClassId !== 'all' && !state.classes.some(c => c.id === ui.tuiClassId)) ui.tuiClassId = 'all';
+      if (ui.evalClassId !== 'all' && !state.classes.some(c => c.id === ui.evalClassId)) ui.evalClassId = 'all';
+      if (!state.classes.some(c => c.id === ui.evalFormClassId)) ui.evalFormClassId = actives.length ? actives[0].id : '';
+      const clsStudents = state.students.filter(s => s.classId === ui.evalFormClassId && s.status === 'active');
+      if (!clsStudents.some(s => s.id === ui.evalFormStudentId)) ui.evalFormStudentId = clsStudents.length ? clsStudents[0].id : '';
     }
 
     // ===================== MODAL SYSTEM =====================
@@ -1266,29 +1441,21 @@
       modalEscHandler = (e) => { if (e.key === 'Escape') closeModal(); };
       document.addEventListener('keydown', modalEscHandler);
     }
-
     function closeModal() {
       el('modalBackdrop').classList.remove('open');
       el('modalBody').innerHTML = '';
       el('modalFoot').innerHTML = '';
-      if (modalEscHandler) {
-        document.removeEventListener('keydown', modalEscHandler);
-        modalEscHandler = null;
-      }
+      if (modalEscHandler) { document.removeEventListener('keydown', modalEscHandler); modalEscHandler = null; }
     }
-
     el('modalCloseBtn').addEventListener('click', closeModal);
-    el('modalBackdrop').addEventListener('click', (e) => {
-      if (e.target === el('modalBackdrop')) closeModal();
-    });
+    el('modalBackdrop').addEventListener('click', (e) => { if (e.target === el('modalBackdrop')) closeModal(); });
 
     function confirmDialog({ title, message, confirmLabel, danger, requireText, onConfirm }) {
       const inputHtml = requireText ? `
         <div class="field" style="margin-top:12px;">
           <label>Type <strong>${esc(requireText)}</strong> to confirm:</label>
           <input type="text" class="input" id="confirmTypeInput" autocomplete="off" placeholder="${esc(requireText)}" />
-        </div>
-      ` : '';
+        </div>` : '';
       openModal(
         title,
         `<p style="color:var(--text-secondary);font-size:13.5px;">${esc(message)}</p>${inputHtml}`,
@@ -1297,37 +1464,26 @@
         '440px'
       );
       if (requireText) {
-        const inp = el('confirmTypeInput');
-        const btn = el('dlgConfirm');
+        const inp = el('confirmTypeInput'), btn = el('dlgConfirm');
         inp.focus();
         inp.addEventListener('input', () => { btn.disabled = inp.value.trim() !== requireText; });
       }
       el('dlgCancel').addEventListener('click', closeModal);
-      el('dlgConfirm').addEventListener('click', () => {
-        closeModal();
-        onConfirm();
-      });
+      el('dlgConfirm').addEventListener('click', () => { closeModal(); onConfirm(); });
     }
 
     // ===================== NAVIGATION =====================
     function switchTab(tab) {
       ui.activeTab = tab;
-      document.querySelectorAll('.nav-tab').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.tab === tab);
-      });
-      document.querySelectorAll('.tab-pane').forEach(pane => {
-        pane.classList.toggle('active', pane.id === 'tab-' + tab);
-      });
+      document.querySelectorAll('.nav-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tab));
       renderActiveTab();
+      if (tab === 'attendance') scrollToTodayIfCurrent(false);
     }
-
-    document.querySelectorAll('.nav-tab').forEach(btn => {
-      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
-    });
-
+    document.querySelectorAll('.nav-tab').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
     el('btnPrevMonth').addEventListener('click', () => { ui.month = shiftYM(ui.month, -1); renderAll(); });
     el('btnNextMonth').addEventListener('click', () => { ui.month = shiftYM(ui.month, 1); renderAll(); });
-    el('lblActiveMonth').addEventListener('click', () => { ui.month = curYM(); renderAll(); toast('Jumped to ' + formatMonthLabel(ui.month)); });
+    el('lblActiveMonth').addEventListener('click', () => { ui.month = curYM(); renderAll(); if (ui.activeTab === 'attendance') scrollToTodayIfCurrent(true); toast('Jumped to ' + formatMonthLabel(ui.month)); });
     el('btnBannerClearSample').addEventListener('click', () => clearSampleDataConfirm());
 
     function renderAll() {
@@ -1340,6 +1496,7 @@
     function renderActiveTab() {
       if (ui.activeTab === 'dashboard') renderDashboard();
       else if (ui.activeTab === 'attendance') renderAttendance();
+      else if (ui.activeTab === 'students') renderStudents();
       else if (ui.activeTab === 'tuition') renderTuition();
       else if (ui.activeTab === 'evaluations') renderEvaluations();
       else if (ui.activeTab === 'settings') renderSettings();
@@ -1351,8 +1508,7 @@
       const actives = activeClasses();
       const activeStudents = state.students.filter(s => s.status === 'active' && actives.some(c => c.id === s.classId));
 
-      let totalMarked = 0, totalPresentLike = 0;
-      let totalDue = 0, totalCollected = 0, totalOutstanding = 0;
+      let totalMarked = 0, totalPresentLike = 0, totalDue = 0, totalOutstanding = 0;
       const alerts = [];
 
       activeStudents.forEach(stu => {
@@ -1365,41 +1521,24 @@
         if (cls.billingMode === 'per_session') {
           totalDue += row.due;
           totalOutstanding += row.balance;
-          if (row.balance > 0) {
-            alerts.push({
-              severity: row.paid === 0 ? 'urgent' : 'warning',
-              stu, cls,
-              detail: row.status + ' · ' + formatVND(row.balance) + ' due',
-              tag: row.status
-            });
-          }
-        } else {
-          if (row.needsRenewal) {
-            totalDue += Math.max(0, row.pkgFee - row.paid);
-            totalOutstanding += Math.max(0, row.pkgFee - row.paid);
-            alerts.push({
-              severity: row.remaining <= 0 ? 'urgent' : 'warning',
-              stu, cls,
-              detail: (row.remaining <= 0 ? 'Package expired (' + row.remaining + ')' : row.remaining + ' session(s) left') + ' · Suggested renewal: ' + formatVND(row.pkgFee),
-              tag: row.remaining <= 0 ? 'Expired' : 'Low'
-            });
-          }
+          if (row.balance > 0) alerts.push({ severity: row.paid === 0 ? 'urgent' : 'warning', stu, cls, detail: row.status + ' · ' + formatVND(row.balance) + ' due' });
+        } else if (row.needsRenewal) {
+          totalDue += Math.max(0, row.pkgFee - row.paid);
+          totalOutstanding += Math.max(0, row.pkgFee - row.paid);
+          alerts.push({ severity: row.remaining <= 0 ? 'urgent' : 'warning', stu, cls, detail: (row.remaining <= 0 ? 'Package expired (' + row.remaining + ')' : row.remaining + ' session(s) left') + ' · Renewal: ' + formatVND(row.pkgFee) });
         }
       });
 
-      // Total collected counts ALL payments logged for the selected month
-      totalCollected = state.payments
-        .filter(p => p.month === ui.month)
-        .reduce((s, p) => s + (Number(p.amount) || 0), 0);
-
+      const totalCollected = state.payments.filter(p => p.month === ui.month).reduce((s, p) => s + (Number(p.amount) || 0), 0);
       const avgAttRate = totalMarked > 0 ? Math.round((totalPresentLike / totalMarked) * 100) + '%' : '—';
+      const gradeCount = new Set(activeStudents.map(s => getStudentGrade(s, getClass(s.classId)))).size;
 
-      const kpisHtml = `
+      container.innerHTML = `
         <div class="kpi-grid">
-          <div class="kpi-card" style="--accent:#4f46e5;">
+          <div class="kpi-card" style="--accent:var(--primary);">
             <div class="kpi-label">Active Classes</div>
             <div class="kpi-value">${actives.length}</div>
-            <div class="kpi-hint">${state.classes.length - actives.length} archived</div>
+            <div class="kpi-hint">${gradeCount} grade group(s)</div>
           </div>
           <div class="kpi-card" style="--accent:#0ea5e9;">
             <div class="kpi-label">Active Students</div>
@@ -1407,68 +1546,27 @@
             <div class="kpi-hint">${state.students.filter(s => s.status !== 'active').length} paused</div>
           </div>
           <div class="kpi-card" style="--accent:#16a34a;">
-            <div class="kpi-label">Avg Attendance Rate</div>
+            <div class="kpi-label">Avg Attendance</div>
             <div class="kpi-value">${avgAttRate}</div>
             <div class="kpi-hint">${formatMonthLabel(ui.month)}</div>
           </div>
-          <div class="kpi-card" style="--accent:#6366f1;">
-            <div class="kpi-label">Total Tuition Due</div>
-            <div class="kpi-value" style="font-size:19px;">${formatNum(totalDue)} <span style="font-size:12px;color:var(--text-muted);">VND</span></div>
-            <div class="kpi-hint">Per-session + renewals due</div>
+          <div class="kpi-card" style="--accent:#8b5cf6;">
+            <div class="kpi-label">Tuition Due</div>
+            <div class="kpi-value" style="font-size:19px;">${formatNum(totalDue)} <span style="font-size:11.5px;color:var(--text-muted);">VND</span></div>
+            <div class="kpi-hint">Billable + renewals due</div>
           </div>
           <div class="kpi-card" style="--accent:#059669;">
-            <div class="kpi-label">Total Collected</div>
-            <div class="kpi-value" style="font-size:19px;">${formatNum(totalCollected)} <span style="font-size:12px;color:var(--text-muted);">VND</span></div>
-            <div class="kpi-hint">Logged in ${formatMonthLabel(ui.month)}</div>
+            <div class="kpi-label">Collected</div>
+            <div class="kpi-value" style="font-size:19px;">${formatNum(totalCollected)} <span style="font-size:11.5px;color:var(--text-muted);">VND</span></div>
+            <div class="kpi-hint">${formatMonthLabel(ui.month)}</div>
           </div>
           <div class="kpi-card" style="--accent:${totalOutstanding > 0 ? '#dc2626' : '#16a34a'};">
-            <div class="kpi-label">Outstanding Balance</div>
-            <div class="kpi-value" style="font-size:19px;color:${totalOutstanding > 0 ? '#b91c1c' : '#15803d'};">${formatNum(totalOutstanding)} <span style="font-size:12px;color:var(--text-muted);">VND</span></div>
+            <div class="kpi-label">Outstanding</div>
+            <div class="kpi-value" style="font-size:19px;color:${totalOutstanding > 0 ? '#b91c1c' : '#15803d'};">${formatNum(totalOutstanding)} <span style="font-size:11.5px;color:var(--text-muted);">VND</span></div>
             <div class="kpi-hint">${alerts.length} pending alert(s)</div>
           </div>
         </div>
-      `;
 
-      const alertsHtml = alerts.length === 0
-        ? `<div class="empty-state" style="padding:20px;"><h4>All caught up!</h4><p>No unpaid balances or low prepaid packages for ${formatMonthLabel(ui.month)}.</p></div>`
-        : `<div class="alert-list">${alerts.map(a => `
-            <div class="alert-item ${a.severity}">
-              <div>
-                <div class="fw-700">${esc(a.stu.fullName)} ${a.stu.nickname ? `<span class="muted">(${esc(a.stu.nickname)})</span>` : ''}</div>
-                <div class="muted">${esc(a.cls.name)} · ${esc(a.detail)}</div>
-              </div>
-              <button type="button" class="btn btn-sm btn-soft" data-dash-pay="${esc(a.stu.id)}" data-dash-cls="${esc(a.cls.id)}">Record Payment</button>
-            </div>
-          `).join('')}</div>`;
-
-      const classesHtml = actives.length === 0
-        ? `<div class="empty-state" style="padding:20px;"><h4>No active classes yet</h4><p>Create your first class to start taking attendance.</p><button type="button" class="btn btn-primary btn-sm" id="btnDashGoSettings">Add Class</button></div>`
-        : `<div class="class-grid">${actives.map(c => {
-            const stus = state.students.filter(s => s.classId === c.id && s.status === 'active');
-            const dates = getClassSessions(c.id, ui.month);
-            let mTot = 0, mOk = 0;
-            stus.forEach(s => {
-              const st = calcMonthAttStats(c.id, s.id, ui.month);
-              mTot += st.marked; mOk += (st.p + st.l);
-            });
-            const rate = mTot > 0 ? Math.round((mOk / mTot) * 100) + '%' : '—';
-            return `
-              <div class="class-tile" data-dash-open-cls="${esc(c.id)}">
-                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;">
-                  <div class="class-tile-name">${esc(c.name)}</div>
-                  <span class="badge ${c.billingMode === 'prepaid' ? 'badge-indigo' : 'badge-slate'}">${c.billingMode === 'prepaid' ? 'Prepaid' : 'Per-session'}</span>
-                </div>
-                <div class="class-tile-meta">${esc(c.schedule || 'Schedule not set')}</div>
-                <div class="class-tile-stats">
-                  <span>${stus.length} students · ${dates.length} sessions</span>
-                  <span style="color:var(--primary);">${rate}</span>
-                </div>
-              </div>
-            `;
-          }).join('')}</div>`;
-
-      container.innerHTML = `
-        ${kpisHtml}
         <div class="grid-2">
           <div class="card">
             <div class="card-header">
@@ -1478,42 +1576,71 @@
               </div>
               <button type="button" class="btn btn-sm" id="btnDashGoTuition">Open Tuition</button>
             </div>
-            ${alertsHtml}
+            ${alerts.length === 0
+              ? `<div class="empty-state" style="padding:20px;"><h4>All caught up!</h4><p>No unpaid balances or low packages.</p></div>`
+              : `<div class="alert-list">${alerts.map(a => `
+                  <div class="alert-item ${a.severity}">
+                    <div>
+                      <div class="fw-700">${esc(a.stu.fullName)} ${a.stu.nickname ? `<span class="muted">(${esc(a.stu.nickname)})</span>` : ''}</div>
+                      <div class="muted">${esc(a.cls.name)} · ${esc(a.detail)}</div>
+                    </div>
+                    <button type="button" class="btn btn-sm btn-soft" data-dash-pay="${esc(a.stu.id)}" data-dash-cls="${esc(a.cls.id)}">Pay</button>
+                  </div>`).join('')}</div>`}
           </div>
+
           <div class="card">
             <div class="card-header">
               <div>
                 <div class="card-title">Active Classes Snapshot</div>
-                <div class="card-sub">Click a class to jump straight to Attendance</div>
+                <div class="card-sub">Click a class to jump to its 1–31 Attendance Grid</div>
               </div>
-              <button type="button" class="btn btn-sm" id="btnDashGoAtt">Attendance Grid</button>
+              <button type="button" class="btn btn-sm" id="btnDashGoStudents">Students by Grade</button>
             </div>
-            ${classesHtml}
+            ${actives.length === 0
+              ? `<div class="empty-state" style="padding:20px;"><h4>No active classes</h4><p>Add your first class in Settings.</p><button type="button" class="btn btn-primary btn-sm" id="btnDashGoSettings">Add Class</button></div>`
+              : `<div class="class-grid">${actives.map(c => {
+                  const stus = state.students.filter(s => s.classId === c.id && s.status === 'active');
+                  const activeDates = getMonthActiveDates(c.id, ui.month);
+                  let mTot = 0, mOk = 0;
+                  stus.forEach(s => { const st = calcMonthAttStats(c.id, s.id, ui.month); mTot += st.marked; mOk += st.p + st.l; });
+                  const rate = mTot > 0 ? Math.round((mOk / mTot) * 100) + '%' : '—';
+                  return `<div class="class-tile" data-dash-open-cls="${esc(c.id)}">
+                    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;">
+                      <div class="class-tile-name">${esc(c.name)}</div>
+                      <span class="badge badge-theme">${esc(c.grade || 'General')}</span>
+                    </div>
+                    <div class="class-tile-meta">${esc(c.schedule || 'Schedule not set')}</div>
+                    <div class="class-tile-stats">
+                      <span>${stus.length} students · ${activeDates.length} day(s)</span>
+                      <span style="color:var(--primary);">${rate}</span>
+                    </div>
+                  </div>`;
+                }).join('')}</div>`}
           </div>
         </div>
       `;
 
-      const goTuition = el('btnDashGoTuition');
-      if (goTuition) goTuition.addEventListener('click', () => switchTab('tuition'));
-      const goAtt = el('btnDashGoAtt');
-      if (goAtt) goAtt.addEventListener('click', () => switchTab('attendance'));
-      const goSettings = el('btnDashGoSettings');
-      if (goSettings) goSettings.addEventListener('click', () => switchTab('settings'));
-
-      container.querySelectorAll('[data-dash-open-cls]').forEach(tile => {
-        tile.addEventListener('click', () => {
-          ui.attClassId = tile.dataset.dashOpenCls;
-          switchTab('attendance');
-        });
-      });
-      container.querySelectorAll('[data-dash-pay]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          openPaymentModal(btn.dataset.dashPay, btn.dataset.dashCls);
-        });
-      });
+      el('btnDashGoTuition').addEventListener('click', () => switchTab('tuition'));
+      el('btnDashGoStudents').addEventListener('click', () => switchTab('students'));
+      const gs = el('btnDashGoSettings');
+      if (gs) gs.addEventListener('click', () => switchTab('settings'));
+      container.querySelectorAll('[data-dash-open-cls]').forEach(t => t.addEventListener('click', () => { ui.attClassId = t.dataset.dashOpenCls; switchTab('attendance'); }));
+      container.querySelectorAll('[data-dash-pay]').forEach(b => b.addEventListener('click', () => openPaymentModal(b.dataset.dashPay, b.dataset.dashCls)));
     }
 
-    // ===================== B. ATTENDANCE =====================
+    // ===================== B. ATTENDANCE (1–30/31 FULL MONTH & SESSIONS) =====================
+    function scrollToTodayIfCurrent(announce) {
+      if (ui.attViewMode !== 'month') return;
+      const wrap = el('attTableWrap');
+      const thToday = wrap ? wrap.querySelector('th.is-today') : null;
+      if (wrap && thToday) {
+        const target = Math.max(0, thToday.offsetLeft - 240);
+        wrap.scrollTo({ left: target, behavior: announce ? 'smooth' : 'auto' });
+      } else if (announce) {
+        toast('Switch to ' + formatMonthLabel(curYM()) + ' to see today.');
+      }
+    }
+
     function renderAttendance() {
       const container = el('tab-attendance');
       const prevWrap = container.querySelector('.table-wrap');
@@ -1521,91 +1648,108 @@
 
       const actives = activeClasses();
       if (!actives.length) {
-        container.innerHTML = `<div class="card"><div class="empty-state"><h4>No active classes</h4><p>Create a class in Classes &amp; Settings to track attendance.</p><button type="button" class="btn btn-primary" id="btnAttGoSet">Go to Classes &amp; Settings</button></div></div>`;
+        container.innerHTML = `<div class="card"><div class="empty-state"><h4>No active classes</h4><p>Create a class in Settings first.</p><button type="button" class="btn btn-primary" id="btnAttGoSet">Open Settings</button></div></div>`;
         el('btnAttGoSet').addEventListener('click', () => switchTab('settings'));
         return;
       }
 
       const cls = getClass(ui.attClassId) || actives[0];
       ui.attClassId = cls.id;
-      const dates = getClassSessions(cls.id, ui.month);
-      const q = ui.attSearch.trim().toLowerCase();
-
-      let students = state.students.filter(s => s.classId === cls.id && s.status === 'active');
-      if (q) {
-        students = students.filter(s =>
-          (s.fullName || '').toLowerCase().includes(q) || (s.nickname || '').toLowerCase().includes(q)
-        );
-      }
-      if (ui.attFilter === 'absent2') {
-        students = students.filter(s => calcMonthAttStats(cls.id, s.id, ui.month).a >= 2);
-      }
-
+      const isFullMonth = ui.attViewMode === 'month';
+      const activeDatesSet = new Set(getMonthActiveDates(cls.id, ui.month));
+      const scheduledSet = new Set(getClassSessions(cls.id, ui.month));
+      const displayedDates = isFullMonth ? getMonthCalendarDates(ui.month) : Array.from(activeDatesSet).sort();
+      const totalDaysInMonth = getDaysInMonth(ui.month);
       const todayStr = todayYMD();
       const defaultDateVal = todayStr.startsWith(ui.month) ? todayStr : (ui.month + '-01');
 
+      const q = ui.attSearch.trim().toLowerCase();
+      let students = state.students.filter(s => s.classId === cls.id && s.status === 'active');
+      if (q) students = students.filter(s => (s.fullName || '').toLowerCase().includes(q) || (s.nickname || '').toLowerCase().includes(q));
+      if (ui.attFilter === 'absent2') students = students.filter(s => calcMonthAttStats(cls.id, s.id, ui.month).a >= 2);
+
       const toolbarHtml = `
         <div class="toolbar">
-          <select class="select" id="attClassSelect" style="min-width:210px;">
+          <select class="select" id="attClassSelect" style="min-width:205px;">
             ${actives.map(c => `<option value="${esc(c.id)}" ${c.id === cls.id ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}
           </select>
-          <input type="text" class="input" id="attSearchInput" placeholder="Search name or nickname..." value="${esc(ui.attSearch)}" style="min-width:190px;" />
+
+          <div class="pill-group" role="group" aria-label="Attendance grid view">
+            <button type="button" class="pill ${isFullMonth ? 'active' : ''}" data-att-mode="month">Full Month (1–${totalDaysInMonth})</button>
+            <button type="button" class="pill ${!isFullMonth ? 'active' : ''}" data-att-mode="sessions">Sessions Only (${activeDatesSet.size})</button>
+          </div>
+
+          <input type="text" class="input" id="attSearchInput" placeholder="Search name/nickname..." value="${esc(ui.attSearch)}" style="min-width:165px;" />
+
           <div class="pill-group">
             <button type="button" class="pill ${ui.attFilter === 'all' ? 'active' : ''}" data-att-filter="all">All</button>
             <button type="button" class="pill ${ui.attFilter === 'absent2' ? 'active' : ''}" data-att-filter="absent2">Absent 2+</button>
           </div>
+
           <div class="toolbar-spacer"></div>
-          <input type="date" class="input" id="attNewDate" value="${defaultDateVal}" />
-          <button type="button" class="btn btn-sm" id="btnAddDate">+ Add Date</button>
-          <button type="button" class="btn btn-primary btn-sm" id="btnAddToday">+ Add Today</button>
-          ${dates.length ? `<button type="button" class="btn btn-soft btn-sm" id="btnMarkAllP">Mark All Present</button>` : ''}
+
+          ${isFullMonth
+            ? `<button type="button" class="btn btn-soft btn-sm" id="btnJumpToday">Jump to Today</button>`
+            : `<input type="date" class="input" id="attNewDate" value="${defaultDateVal}" />
+               <button type="button" class="btn btn-sm" id="btnAddDate">+ Add Date</button>
+               <button type="button" class="btn btn-primary btn-sm" id="btnAddToday">+ Add Today</button>`}
+          <button type="button" class="btn btn-primary btn-sm" id="btnMarkAllP">Mark Day Present</button>
         </div>
       `;
 
       const legendHtml = `
         <div class="legend">
           <span class="legend-item"><span class="legend-box" style="background:var(--p-bg);color:var(--p-tx);border-color:var(--p-bd);">P</span> Present</span>
-          <span class="legend-item"><span class="legend-box" style="background:var(--a-bg);color:var(--a-tx);border-color:var(--a-bd);">A</span> Absent (Unexcused)</span>
+          <span class="legend-item"><span class="legend-box" style="background:var(--a-bg);color:var(--a-tx);border-color:var(--a-bd);">A</span> Absent</span>
           <span class="legend-item"><span class="legend-box" style="background:var(--e-bg);color:var(--e-tx);border-color:var(--e-bd);">E</span> Excused</span>
           <span class="legend-item"><span class="legend-box" style="background:var(--l-bg);color:var(--l-tx);border-color:var(--l-bd);">L</span> Late</span>
-          <span class="muted" style="margin-left:auto;">Click cell to cycle · Click corner dot or right-click for note · Click date header to edit/delete</span>
+          <span class="legend-item"><span class="session-dot" style="display:inline-block;margin:0;"></span> Marked / Scheduled Day</span>
+          <span class="muted" style="margin-left:auto;">Click cell to cycle · Click day header for bulk actions · Right-click for note</span>
         </div>
       `;
 
       let tableHtml = '';
-      if (students.length === 0) {
-        tableHtml = `<div class="empty-state"><h4>No matching students</h4><p>${q || ui.attFilter !== 'all' ? 'Try clearing your search or filter.' : 'Add students to this class in Classes &amp; Settings.'}</p></div>`;
+      if (!students.length) {
+        tableHtml = `<div class="empty-state"><h4>No matching students</h4><p>${q || ui.attFilter !== 'all' ? 'Clear your search or filter.' : 'Add students in the Students tab.'}</p></div>`;
       } else {
-        const theadDates = dates.map(dt => {
+        const theadDates = displayedDates.map(dt => {
           const info = getDayInfo(dt);
-          return `<th class="date-th" data-edit-date="${esc(dt)}" title="Click to edit or delete ${esc(dt)}">
+          const isToday = dt === todayStr;
+          const isActiveDay = activeDatesSet.has(dt) || scheduledSet.has(dt);
+          const clsNames = ['date-th', info.isWeekend ? 'is-weekend' : '', isToday ? 'is-today' : '', isActiveDay ? 'has-session' : ''].filter(Boolean).join(' ');
+          return `<th class="${clsNames}" data-day-action="${esc(dt)}" title="${esc(dt)} (${info.dow}) — Click for day actions">
             <span class="date-day">${info.day}</span>
             <span class="date-dow">${info.dow}</span>
+            ${isActiveDay ? '<span class="session-dot"></span>' : ''}
           </th>`;
         }).join('');
 
         const tbodyRows = students.map(s => {
           const stats = calcMonthAttStats(cls.id, s.id, ui.month);
-          const cells = dates.map(dt => {
+          const gradeLbl = getStudentGrade(s, cls);
+          const cells = displayedDates.map(dt => {
+            const info = getDayInfo(dt);
             const rec = getAtt(cls.id, dt, s.id);
             const hasNote = Boolean(rec.note && rec.note.trim());
-            const tip = rec.status
-              ? STATUS_LABELS[rec.status] + (hasNote ? ' — ' + rec.note : '')
-              : (hasNote ? 'Note: ' + rec.note : 'Click to mark');
-            return `<td class="att-cell">
+            const tdCls = ['att-cell', info.isWeekend ? 'is-weekend' : '', dt === todayStr ? 'is-today' : ''].filter(Boolean).join(' ');
+            const tip = dt + ' — ' + (rec.status ? STATUS_LABELS[rec.status] : 'Unmarked') + (hasNote ? ' | Note: ' + rec.note : '');
+            return `<td class="${tdCls}">
               <button type="button" class="att-btn ${rec.status ? 'st-' + rec.status : ''}"
                 data-cycle-stu="${esc(s.id)}" data-cycle-date="${esc(dt)}" title="${esc(tip)}">
-                ${rec.status || '·'}
+                ${rec.status || ''}
                 <span class="note-trigger ${hasNote ? 'has-note' : ''}" data-note-stu="${esc(s.id)}" data-note-date="${esc(dt)}" title="${hasNote ? 'Edit note' : 'Add note'}">${hasNote ? '!' : '+'}</span>
               </button>
             </td>`;
           }).join('');
           const rateText = stats.rate === null ? '—' : stats.rate + '%';
           const rateColor = stats.rate === null ? 'var(--text-muted)' : (stats.rate >= 85 ? 'var(--p-tx)' : (stats.rate >= 70 ? 'var(--e-tx)' : 'var(--a-tx)'));
+          const subMeta = cls.billingMode === 'prepaid'
+            ? 'Left: ' + ((Number(s.packagePurchased) || cls.packageSize) - calcTotalPrepaidUsed(cls.id, s.id, cls))
+            : 'Bill: ' + stats.billable;
           return `<tr>
             <td class="col-stu">
-              <div class="fw-600">${esc(s.fullName)}</div>
-              <div class="muted">${s.nickname ? esc(s.nickname) + ' · ' : ''}${cls.billingMode === 'prepaid' ? 'Left: ' + ((Number(s.packagePurchased) || cls.packageSize) - calcTotalPrepaidUsed(cls.id, s.id, cls)) : 'Billable: ' + stats.billable}</div>
+              <div class="fw-600" style="line-height:1.25;">${esc(s.fullName)}</div>
+              <div class="muted" style="font-size:11px;">${s.nickname ? esc(s.nickname) + ' · ' : ''}${esc(gradeLbl)} · ${subMeta}</div>
             </td>
             ${cells || `<td class="text-center muted">No session dates yet</td>`}
             <td class="sum-col s-tot">${stats.totalSessions}</td>
@@ -1617,35 +1761,36 @@
           </tr>`;
         }).join('');
 
-        const footCells = dates.map(dt => {
-          let presentCnt = 0;
+        const footCells = displayedDates.map(dt => {
+          let cnt = 0, anyMarked = false;
           students.forEach(s => {
             const st = getAtt(cls.id, dt, s.id).status;
-            if (st === 'P' || st === 'L') presentCnt++;
+            if (st) anyMarked = true;
+            if (st === 'P' || st === 'L') cnt++;
           });
-          return `<td class="text-center">${presentCnt}/${students.length}</td>`;
+          return `<td class="text-center">${anyMarked ? cnt + '/' + students.length : ''}</td>`;
         }).join('');
 
         tableHtml = `
           <div class="table-wrap" id="attTableWrap">
-            <table class="att-table">
+            <table class="att-table ${isFullMonth ? 'mode-month' : 'mode-sessions'}">
               <thead>
                 <tr>
                   <th class="col-stu">Student (${students.length})</th>
-                  ${theadDates || `<th class="text-center">Sessions</th>`}
-                  <th class="sum-col s-tot" title="Total sessions in month">Tot</th>
+                  ${theadDates || `<th class="text-center">Dates</th>`}
+                  <th class="sum-col s-tot" title="Total active/marked days in month">Tot</th>
                   <th class="sum-col s-p" style="color:var(--p-tx);" title="Present">P</th>
                   <th class="sum-col s-a" style="color:var(--a-tx);" title="Absent">A</th>
                   <th class="sum-col s-e" style="color:var(--e-tx);" title="Excused">E</th>
                   <th class="sum-col s-l" style="color:var(--l-tx);" title="Late">L</th>
-                  <th class="sum-col s-rate" title="Attendance Rate ((P+L)/Marked)">Rate</th>
+                  <th class="sum-col s-rate" title="(P+L) / Marked">Rate</th>
                 </tr>
               </thead>
               <tbody>${tbodyRows}</tbody>
-              ${dates.length ? `
+              ${displayedDates.length ? `
               <tfoot>
                 <tr>
-                  <td class="col-stu">Present + Late</td>
+                  <td class="col-stu">P + L Count</td>
                   ${footCells}
                   <td class="sum-col s-tot"></td>
                   <td class="sum-col s-p"></td>
@@ -1664,10 +1809,10 @@
         <div class="card">
           <div class="card-header">
             <div>
-              <div class="card-title">${esc(cls.name)} — ${formatMonthLabel(ui.month)}</div>
+              <div class="card-title">${esc(cls.name)} — ${formatMonthLabel(ui.month)} (${totalDaysInMonth} days)</div>
               <div class="card-sub">${esc(cls.schedule || '')} · ${cls.billingMode === 'prepaid' ? 'Prepaid Package' : 'Pay-per-session'} ${cls.includeAbsentInBilling ? '(A billed)' : '(A not billed)'}</div>
             </div>
-            <span class="badge badge-indigo">${dates.length} session(s)</span>
+            <span class="badge badge-theme">${activeDatesSet.size} active day(s)</span>
           </div>
           ${toolbarHtml}
           ${legendHtml}
@@ -1678,7 +1823,14 @@
       const newWrap = el('attTableWrap');
       if (newWrap && savedScrollLeft > 0) newWrap.scrollLeft = savedScrollLeft;
 
-      el('attClassSelect').addEventListener('change', (e) => { ui.attClassId = e.target.value; renderAttendance(); });
+      el('attClassSelect').addEventListener('change', (e) => { ui.attClassId = e.target.value; renderAttendance(); scrollToTodayIfCurrent(false); });
+      container.querySelectorAll('[data-att-mode]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          ui.attViewMode = btn.dataset.attMode;
+          renderAttendance();
+          if (ui.attViewMode === 'month') scrollToTodayIfCurrent(false);
+        });
+      });
       el('attSearchInput').addEventListener('input', (e) => {
         ui.attSearch = e.target.value;
         const pos = e.target.selectionStart;
@@ -1686,136 +1838,140 @@
         const inp = el('attSearchInput');
         if (inp) { inp.focus(); inp.setSelectionRange(pos, pos); }
       });
-      container.querySelectorAll('[data-att-filter]').forEach(btn => {
-        btn.addEventListener('click', () => { ui.attFilter = btn.dataset.attFilter; renderAttendance(); });
+      container.querySelectorAll('[data-att-filter]').forEach(b => b.addEventListener('click', () => { ui.attFilter = b.dataset.attFilter; renderAttendance(); }));
+      const jumpBtn = el('btnJumpToday');
+      if (jumpBtn) jumpBtn.addEventListener('click', () => {
+        if (ui.month !== curYM()) { ui.month = curYM(); renderAll(); }
+        scrollToTodayIfCurrent(true);
       });
-      el('btnAddDate').addEventListener('click', () => {
-        const val = el('attNewDate').value;
-        if (!val) { toast('Please pick a date first.', 'error'); return; }
-        addSessionDate(cls.id, val);
-      });
-      el('btnAddToday').addEventListener('click', () => addSessionDate(cls.id, todayYMD()));
-      const markAllBtn = el('btnMarkAllP');
-      if (markAllBtn) markAllBtn.addEventListener('click', () => openMarkAllPresentModal(cls.id, dates));
+      const addDateBtn = el('btnAddDate');
+      if (addDateBtn) addDateBtn.addEventListener('click', () => addSessionDate(cls.id, el('attNewDate').value));
+      const addTodayBtn = el('btnAddToday');
+      if (addTodayBtn) addTodayBtn.addEventListener('click', () => addSessionDate(cls.id, todayYMD()));
+      el('btnMarkAllP').addEventListener('click', () => openMarkAllPresentModal(cls.id, defaultDateVal));
 
-      container.querySelectorAll('[data-edit-date]').forEach(th => {
-        th.addEventListener('click', () => openEditDateModal(cls.id, th.dataset.editDate));
+      container.querySelectorAll('[data-day-action]').forEach(th => {
+        th.addEventListener('click', () => openDayActionsModal(cls.id, th.dataset.dayAction));
       });
       container.querySelectorAll('[data-note-stu]').forEach(sp => {
-        sp.addEventListener('click', (e) => {
-          e.stopPropagation();
-          openNoteModal(cls.id, sp.dataset.noteStu, sp.dataset.noteDate);
-        });
+        sp.addEventListener('click', (e) => { e.stopPropagation(); openNoteModal(cls.id, sp.dataset.noteStu, sp.dataset.noteDate); });
       });
       container.querySelectorAll('[data-cycle-stu]').forEach(btn => {
         btn.addEventListener('click', () => {
-          const sid = btn.dataset.cycleStu;
-          const dt = btn.dataset.cycleDate;
+          const sid = btn.dataset.cycleStu, dt = btn.dataset.cycleDate;
           const cur = getAtt(cls.id, dt, sid);
-          const idx = STATUS_CYCLE.indexOf(cur.status || '');
-          const next = STATUS_CYCLE[(idx + 1) % STATUS_CYCLE.length];
+          const next = STATUS_CYCLE[(STATUS_CYCLE.indexOf(cur.status || '') + 1) % STATUS_CYCLE.length];
           setAtt(cls.id, dt, sid, next, cur.note);
           save();
           renderAttendance();
         });
-        btn.addEventListener('contextmenu', (e) => {
-          e.preventDefault();
-          openNoteModal(cls.id, btn.dataset.cycleStu, btn.dataset.cycleDate);
-        });
+        btn.addEventListener('contextmenu', (e) => { e.preventDefault(); openNoteModal(cls.id, btn.dataset.cycleStu, btn.dataset.cycleDate); });
       });
     }
 
     function addSessionDate(classId, dateStr) {
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return;
-      const targetYM = dateStr.slice(0, 7);
-      const list = getClassSessions(classId, targetYM);
-      if (list.includes(dateStr)) {
-        toast('Session date ' + dateStr + ' already exists.');
-        if (ui.month !== targetYM) { ui.month = targetYM; renderAll(); }
-        return;
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) { toast('Pick a valid date.', 'error'); return; }
+      const ym = dateStr.slice(0, 7);
+      const list = getClassSessions(classId, ym);
+      if (!list.includes(dateStr)) {
+        list.push(dateStr);
+        setClassSessions(classId, ym, list);
+        save();
+        toast('Scheduled ' + dateStr, 'success');
+      } else {
+        toast('Date ' + dateStr + ' is already listed.');
       }
-      list.push(dateStr);
-      setClassSessions(classId, targetYM, list);
-      save();
-      ui.month = targetYM;
+      ui.month = ym;
       renderAll();
-      toast('Added session date ' + dateStr, 'success');
     }
 
-    function openEditDateModal(classId, oldDate) {
+    function openDayActionsModal(classId, dateStr) {
+      const info = getDayInfo(dateStr);
+      const ym = dateStr.slice(0, 7);
+      const isSched = getClassSessions(classId, ym).includes(dateStr);
+      const stus = state.students.filter(s => s.classId === classId && s.status === 'active');
+      const markedCnt = stus.filter(s => getAtt(classId, dateStr, s.id).status).length;
+
       openModal(
-        'Manage Session Date',
-        `<div class="field">
-          <label>Session Date</label>
-          <input type="date" class="input" id="editDateInput" value="${esc(oldDate)}" />
-        </div>
-        <p class="muted">Changing this date moves all recorded attendance and notes for this column.</p>`,
-        `<button type="button" class="btn btn-danger-outline" id="btnDelDate" style="margin-right:auto;">Delete Date</button>
-         <button type="button" class="btn" id="btnCancelDate">Cancel</button>
-         <button type="button" class="btn btn-primary" id="btnSaveDate">Save Date</button>`,
-        '420px'
+        'Manage Day — ' + dateStr + ' (' + info.dow + ')',
+        `<p class="muted" style="margin-bottom:12px;">Currently <strong>${markedCnt}/${stus.length}</strong> active student(s) marked on this date.</p>
+         <label class="checkbox-row" style="margin-bottom:12px;">
+           <input type="checkbox" id="daySchedChk" ${isSched ? 'checked' : ''} />
+           <span>Pin as a scheduled session day (shows dot &amp; counts in Tot)</span>
+         </label>
+         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+           <button type="button" class="btn btn-success btn-sm" id="btnDayAllP">Mark Unmarked as Present</button>
+           <button type="button" class="btn btn-soft btn-sm" id="btnDayForceP">Mark ALL Present (Overwrite)</button>
+           <button type="button" class="btn btn-danger-outline btn-sm" id="btnDayClear">Clear All Marks</button>
+         </div>
+         <div class="divider"></div>
+         <div class="field">
+           <label>Move this day's attendance to another date (optional)</label>
+           <div style="display:flex;gap:8px;">
+             <input type="date" class="input" id="dayMoveInput" value="${esc(dateStr)}" style="flex:1;" />
+             <button type="button" class="btn btn-sm" id="btnDayMove">Move Date</button>
+           </div>
+         </div>`,
+        `<button type="button" class="btn" id="btnDayClose">Done</button>`,
+        '480px'
       );
-      el('btnCancelDate').addEventListener('click', closeModal);
-      el('btnSaveDate').addEventListener('click', () => {
-        const newDate = el('editDateInput').value;
-        if (!newDate || newDate === oldDate) { closeModal(); return; }
-        const oldYM = oldDate.slice(0, 7);
+
+      el('daySchedChk').addEventListener('change', (e) => {
+        let list = getClassSessions(classId, ym);
+        if (e.target.checked && !list.includes(dateStr)) list.push(dateStr);
+        else if (!e.target.checked) list = list.filter(d => d !== dateStr);
+        setClassSessions(classId, ym, list);
+        save();
+        renderAttendance();
+      });
+
+      const applyBulk = (overwrite) => {
+        let count = 0;
+        stus.forEach(s => {
+          const cur = getAtt(classId, dateStr, s.id);
+          if (!cur.status || overwrite) { setAtt(classId, dateStr, s.id, 'P', cur.note); count++; }
+        });
+        const list = getClassSessions(classId, ym);
+        if (!list.includes(dateStr)) { list.push(dateStr); setClassSessions(classId, ym, list); }
+        save(); closeModal(); renderAttendance();
+        toast('Marked ' + count + ' student(s) Present', 'success');
+      };
+      el('btnDayAllP').addEventListener('click', () => applyBulk(false));
+      el('btnDayForceP').addEventListener('click', () => applyBulk(true));
+
+      el('btnDayClear').addEventListener('click', () => {
+        const prefix = classId + '__' + dateStr + '__';
+        Object.keys(state.attendance).forEach(k => { if (k.startsWith(prefix)) delete state.attendance[k]; });
+        setClassSessions(classId, ym, getClassSessions(classId, ym).filter(d => d !== dateStr));
+        save(); closeModal(); renderAttendance(); toast('Cleared marks for ' + dateStr);
+      });
+
+      el('btnDayMove').addEventListener('click', () => {
+        const newDate = el('dayMoveInput').value;
+        if (!newDate || newDate === dateStr) return;
         const newYM = newDate.slice(0, 7);
         const newList = getClassSessions(classId, newYM);
-        if (newList.includes(newDate)) {
-          toast('That date already exists for this class.', 'error');
-          return;
-        }
-        // Remove old from oldYM
-        setClassSessions(classId, oldYM, getClassSessions(classId, oldYM).filter(d => d !== oldDate));
-        // Add new to newYM
-        newList.push(newDate);
-        setClassSessions(classId, newYM, newList);
-        // Move attendance entries
-        const oldPrefix = classId + '__' + oldDate + '__';
-        const toMove = Object.keys(state.attendance).filter(k => k.startsWith(oldPrefix));
-        toMove.forEach(k => {
-          const stuId = k.slice(oldPrefix.length);
-          state.attendance[classId + '__' + newDate + '__' + stuId] = state.attendance[k];
+        if (!newList.includes(newDate)) { newList.push(newDate); setClassSessions(classId, newYM, newList); }
+        setClassSessions(classId, ym, getClassSessions(classId, ym).filter(d => d !== dateStr));
+        const oldPrefix = classId + '__' + dateStr + '__';
+        Object.keys(state.attendance).filter(k => k.startsWith(oldPrefix)).forEach(k => {
+          const sid = k.slice(oldPrefix.length);
+          state.attendance[classId + '__' + newDate + '__' + sid] = state.attendance[k];
           delete state.attendance[k];
         });
-        save();
-        ui.month = newYM;
-        closeModal();
-        renderAll();
-        toast('Session date updated', 'success');
+        save(); ui.month = newYM; closeModal(); renderAll();
+        toast('Moved to ' + newDate, 'success');
       });
-      el('btnDelDate').addEventListener('click', () => {
-        closeModal();
-        confirmDialog({
-          title: 'Delete Session Date?',
-          message: 'Remove ' + oldDate + ' and all attendance marks recorded for this session?',
-          confirmLabel: 'Delete',
-          danger: true,
-          onConfirm: () => {
-            const oldYM = oldDate.slice(0, 7);
-            setClassSessions(classId, oldYM, getClassSessions(classId, oldYM).filter(d => d !== oldDate));
-            const prefix = classId + '__' + oldDate + '__';
-            Object.keys(state.attendance).forEach(k => {
-              if (k.startsWith(prefix)) delete state.attendance[k];
-            });
-            save();
-            renderAll();
-            toast('Session date deleted');
-          }
-        });
-      });
+
+      el('btnDayClose').addEventListener('click', closeModal);
     }
 
-    function openMarkAllPresentModal(classId, dates) {
-      const latest = dates[dates.length - 1];
+    function openMarkAllPresentModal(classId, defaultDate) {
       openModal(
         'Mark All Students Present',
         `<div class="field">
-          <label>Select Session Date</label>
-          <select class="select" id="markAllDateSel">
-            ${dates.map(dt => `<option value="${esc(dt)}" ${dt === latest ? 'selected' : ''}>${esc(dt)} (${getDayInfo(dt).dow})</option>`).join('')}
-          </select>
+          <label>Select Date</label>
+          <input type="date" class="input" id="markAllDateInp" value="${esc(defaultDate)}" />
         </div>
         <label class="checkbox-row">
           <input type="checkbox" id="markAllOverwrite" />
@@ -1827,20 +1983,19 @@
       );
       el('btnMarkCancel').addEventListener('click', closeModal);
       el('btnMarkApply').addEventListener('click', () => {
-        const dt = el('markAllDateSel').value;
+        const dt = el('markAllDateInp').value;
+        if (!dt) { toast('Pick a date.', 'error'); return; }
         const overwrite = el('markAllOverwrite').checked;
+        const ym = dt.slice(0, 7);
         let count = 0;
         state.students.filter(s => s.classId === classId && s.status === 'active').forEach(s => {
           const cur = getAtt(classId, dt, s.id);
-          if (!cur.status || overwrite) {
-            setAtt(classId, dt, s.id, 'P', cur.note);
-            count++;
-          }
+          if (!cur.status || overwrite) { setAtt(classId, dt, s.id, 'P', cur.note); count++; }
         });
-        save();
-        closeModal();
-        renderAttendance();
-        toast('Marked ' + count + ' student(s) Present', 'success');
+        const list = getClassSessions(classId, ym);
+        if (!list.includes(dt)) { list.push(dt); setClassSessions(classId, ym, list); }
+        save(); ui.month = ym; closeModal(); renderAll();
+        toast('Marked ' + count + ' student(s) Present on ' + dt, 'success');
       });
     }
 
@@ -1851,18 +2006,18 @@
         'Session Note — ' + (stu ? stu.fullName : ''),
         `<div class="muted" style="margin-bottom:10px;">Date: <strong>${esc(dateStr)}</strong></div>
          <div class="field">
-           <label>Attendance Status</label>
+           <label>Status</label>
            <select class="select" id="noteStatusSel">
              <option value="" ${!cur.status ? 'selected' : ''}>Unmarked</option>
              <option value="P" ${cur.status === 'P' ? 'selected' : ''}>P — Present</option>
-             <option value="A" ${cur.status === 'A' ? 'selected' : ''}>A — Absent (Unexcused)</option>
+             <option value="A" ${cur.status === 'A' ? 'selected' : ''}>A — Absent</option>
              <option value="E" ${cur.status === 'E' ? 'selected' : ''}>E — Excused</option>
              <option value="L" ${cur.status === 'L' ? 'selected' : ''}>L — Late</option>
            </select>
          </div>
          <div class="field">
            <label>Quick Note</label>
-           <textarea class="textarea" id="noteTextInput" placeholder="e.g., Sick leave, arrived 10 mins late, forgot workbook...">${esc(cur.note)}</textarea>
+           <textarea class="textarea" id="noteTextInput" placeholder="e.g., Sick leave, late due to rain...">${esc(cur.note)}</textarea>
          </div>`,
         `<button type="button" class="btn" id="btnNoteCancel">Cancel</button>
          <button type="button" class="btn btn-primary" id="btnNoteSave">Save Note</button>`,
@@ -1872,14 +2027,195 @@
       el('btnNoteCancel').addEventListener('click', closeModal);
       el('btnNoteSave').addEventListener('click', () => {
         setAtt(classId, dateStr, studentId, el('noteStatusSel').value, el('noteTextInput').value.trim());
-        save();
-        closeModal();
-        renderAttendance();
-        toast('Saved', 'success');
+        save(); closeModal(); renderAttendance(); toast('Saved', 'success');
       });
     }
 
-    // ===================== C. TUITION & SUMMARY =====================
+    // ===================== C. STUDENTS BY GRADE / LEVEL =====================
+    function renderStudents() {
+      const container = el('tab-students');
+      const allGrades = sortGradeNames(state.students.map(s => getStudentGrade(s, getClass(s.classId))).concat(state.classes.map(c => c.grade).filter(Boolean)));
+      const q = ui.stuSearch.trim().toLowerCase();
+
+      let list = state.students.slice();
+      if (ui.stuGradeFilter !== 'all') {
+        list = list.filter(s => getStudentGrade(s, getClass(s.classId)) === ui.stuGradeFilter);
+      }
+      if (ui.stuClassFilter !== 'all') {
+        list = list.filter(s => s.classId === ui.stuClassFilter);
+      }
+      if (ui.stuStatusFilter !== 'all') {
+        list = list.filter(s => s.status === ui.stuStatusFilter);
+      }
+      if (q) {
+        list = list.filter(s => {
+          const cls = getClass(s.classId);
+          return (s.fullName || '').toLowerCase().includes(q)
+            || (s.nickname || '').toLowerCase().includes(q)
+            || (s.parentPhone || '').toLowerCase().includes(q)
+            || (cls ? cls.name.toLowerCase().includes(q) : false)
+            || getStudentGrade(s, cls).toLowerCase().includes(q);
+        });
+      }
+
+      const activeCnt = list.filter(s => s.status === 'active').length;
+      const pausedCnt = list.length - activeCnt;
+
+      const makeRowHtml = (s) => {
+        const cls = getClass(s.classId);
+        const grade = getStudentGrade(s, cls);
+        const stats = cls ? calcMonthAttStats(cls.id, s.id, ui.month) : { rate: null, p: 0, l: 0, totalSessions: 0 };
+        const tRow = cls ? calcTuitionRow(s, cls, ui.month) : null;
+        return `<tr>
+          <td>
+            <div class="fw-600">${esc(s.fullName)} ${s.nickname ? `<span class="muted">(${esc(s.nickname)})</span>` : ''}</div>
+            <div class="muted">Joined: ${esc(s.startDate || '—')}</div>
+          </td>
+          <td><span class="badge badge-theme">${esc(grade)}</span></td>
+          <td>${esc(cls ? cls.name : 'Unassigned')}</td>
+          <td class="muted">${esc(s.parentName || '—')}<br/>${esc(s.parentPhone || '')}</td>
+          <td class="text-center nowrap">${stats.rate === null ? '<span class="muted">—</span>' : `<strong>${stats.rate}%</strong><div class="muted">${stats.p + stats.l}/${stats.totalSessions}</div>`}</td>
+          <td class="text-center">${tRow ? `<span class="badge ${tRow.badge}">${esc(tRow.status)}</span>` : '—'}</td>
+          <td class="text-right nowrap">${s.customRate ? `<span class="badge badge-amber">${formatNum(s.customRate)}</span>` : '<span class="muted">Default</span>'}</td>
+          <td class="text-center"><span class="badge ${s.status === 'active' ? 'badge-green' : 'badge-slate'}">${s.status === 'active' ? 'Active' : 'Paused'}</span></td>
+          <td class="text-right nowrap">
+            ${cls ? `<button type="button" class="btn btn-xs btn-soft" data-stu-report="${esc(s.id)}" data-stu-cls="${esc(cls.id)}">Report</button>` : ''}
+            <button type="button" class="btn btn-xs" data-edit-stu="${esc(s.id)}">Edit</button>
+            <button type="button" class="btn btn-xs btn-danger-outline" data-del-stu="${esc(s.id)}">Delete</button>
+          </td>
+        </tr>`;
+      };
+
+      const tableHead = `<thead><tr>
+        <th>Student</th><th>Grade / Level</th><th>Class</th><th>Parent / Phone</th>
+        <th class="text-center">Att. (${formatMonthLabel(ui.month).split(' ')[0]})</th>
+        <th class="text-center">Tuition</th><th class="text-right">Rate</th>
+        <th class="text-center">Status</th><th class="text-right">Actions</th>
+      </tr></thead>`;
+
+      let contentHtml = '';
+      if (list.length === 0) {
+        contentHtml = `<div class="card"><div class="empty-state"><h4>No students match</h4><p>Adjust your filters or add a new student.</p></div></div>`;
+      } else if (ui.stuGroupBy === 'flat') {
+        contentHtml = `<div class="card" style="padding:0;overflow:hidden;"><div class="table-wrap" style="border:none;"><table>${tableHead}<tbody>${list.map(makeRowHtml).join('')}</tbody></table></div></div>`;
+      } else {
+        const groupsMap = {};
+        list.forEach(s => {
+          const cls = getClass(s.classId);
+          const key = ui.stuGroupBy === 'grade' ? getStudentGrade(s, cls) : (cls ? cls.name : 'Unassigned Class');
+          if (!groupsMap[key]) groupsMap[key] = [];
+          groupsMap[key].push(s);
+        });
+        const orderedKeys = ui.stuGroupBy === 'grade' ? sortGradeNames(Object.keys(groupsMap)) : Object.keys(groupsMap).sort();
+
+        contentHtml = orderedKeys.map(k => {
+          const items = groupsMap[k].slice().sort((a, b) => (a.fullName || '').localeCompare(b.fullName || ''));
+          const isCollapsed = Boolean(ui.collapsedGroups[ui.stuGroupBy + '__' + k]);
+          const actInGrp = items.filter(x => x.status === 'active').length;
+          return `
+            <div class="grade-group ${isCollapsed ? 'collapsed' : ''}" data-grp-wrap="${esc(ui.stuGroupBy + '__' + k)}">
+              <div class="grade-group-head" data-toggle-grp="${esc(ui.stuGroupBy + '__' + k)}">
+                <div class="grade-group-title">
+                  <span class="grade-chevron">&#9660;</span>
+                  <span>${esc(k)}</span>
+                  <span class="badge badge-theme">${items.length} student(s)</span>
+                </div>
+                <span class="muted">${actInGrp} active${items.length - actInGrp > 0 ? ' · ' + (items.length - actInGrp) + ' paused' : ''}</span>
+              </div>
+              <div class="grade-group-body">
+                <div class="table-wrap" style="border:none;border-radius:0;">
+                  <table>${tableHead}<tbody>${items.map(makeRowHtml).join('')}</tbody></table>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      container.innerHTML = `
+        <div class="card" style="margin-bottom:14px;">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Student Roster by Grade &amp; Class</div>
+              <div class="card-sub">Showing <strong>${list.length}</strong> student(s) (${activeCnt} active, ${pausedCnt} paused) across <strong>${allGrades.length}</strong> grade level(s)</div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm" id="btnExportRosterCSV">Export Roster CSV</button>
+              <button type="button" class="btn btn-primary btn-sm" id="btnRosterAddStu" ${!state.classes.length ? 'disabled' : ''}>+ Add Student</button>
+            </div>
+          </div>
+
+          <div class="toolbar" style="margin-bottom:0;">
+            <div class="pill-group">
+              <button type="button" class="pill ${ui.stuGroupBy === 'grade' ? 'active' : ''}" data-grp-mode="grade">By Grade</button>
+              <button type="button" class="pill ${ui.stuGroupBy === 'class' ? 'active' : ''}" data-grp-mode="class">By Class</button>
+              <button type="button" class="pill ${ui.stuGroupBy === 'flat' ? 'active' : ''}" data-grp-mode="flat">Flat List</button>
+            </div>
+            <select class="select" id="stuGradeSel">
+              <option value="all">All Grades</option>
+              ${allGrades.map(g => `<option value="${esc(g)}" ${ui.stuGradeFilter === g ? 'selected' : ''}>${esc(g)}</option>`).join('')}
+            </select>
+            <select class="select" id="stuClassSel">
+              <option value="all">All Classes</option>
+              ${state.classes.map(c => `<option value="${esc(c.id)}" ${ui.stuClassFilter === c.id ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}
+            </select>
+            <div class="pill-group">
+              <button type="button" class="pill ${ui.stuStatusFilter === 'all' ? 'active' : ''}" data-stu-st="all">All</button>
+              <button type="button" class="pill ${ui.stuStatusFilter === 'active' ? 'active' : ''}" data-stu-st="active">Active</button>
+              <button type="button" class="pill ${ui.stuStatusFilter === 'paused' ? 'active' : ''}" data-stu-st="paused">Paused</button>
+            </div>
+            <input type="text" class="input" id="stuSearchInp" placeholder="Search name, grade, phone..." value="${esc(ui.stuSearch)}" style="min-width:190px;flex:1;max-width:260px;" />
+          </div>
+        </div>
+        ${contentHtml}
+      `;
+
+      el('btnRosterAddStu').addEventListener('click', () => openStudentModal(null));
+      el('btnExportRosterCSV').addEventListener('click', exportRosterCSV);
+      container.querySelectorAll('[data-grp-mode]').forEach(b => b.addEventListener('click', () => { ui.stuGroupBy = b.dataset.grpMode; renderStudents(); }));
+      el('stuGradeSel').addEventListener('change', (e) => { ui.stuGradeFilter = e.target.value; renderStudents(); });
+      el('stuClassSel').addEventListener('change', (e) => { ui.stuClassFilter = e.target.value; renderStudents(); });
+      container.querySelectorAll('[data-stu-st]').forEach(b => b.addEventListener('click', () => { ui.stuStatusFilter = b.dataset.stuSt; renderStudents(); }));
+      el('stuSearchInp').addEventListener('input', (e) => {
+        ui.stuSearch = e.target.value;
+        const pos = e.target.selectionStart;
+        renderStudents();
+        const inp = el('stuSearchInp');
+        if (inp) { inp.focus(); inp.setSelectionRange(pos, pos); }
+      });
+      container.querySelectorAll('[data-toggle-grp]').forEach(h => {
+        h.addEventListener('click', () => {
+          const key = h.dataset.toggleGrp;
+          ui.collapsedGroups[key] = !ui.collapsedGroups[key];
+          h.closest('.grade-group').classList.toggle('collapsed');
+        });
+      });
+      container.querySelectorAll('[data-stu-report]').forEach(b => b.addEventListener('click', () => openReportPreviewModal(b.dataset.stuReport, b.dataset.stuCls)));
+      container.querySelectorAll('[data-edit-stu]').forEach(b => b.addEventListener('click', () => openStudentModal(b.dataset.editStu)));
+      container.querySelectorAll('[data-del-stu]').forEach(b => b.addEventListener('click', () => deleteStudentConfirm(b.dataset.delStu)));
+    }
+
+    function exportRosterCSV() {
+      const headers = ['Grade / Level', 'Class', 'Full Name', 'Nickname', 'Parent Name', 'Phone', 'Start Date', 'Rate (VND)', 'Status'];
+      const lines = [headers.map(csvCell).join(',')];
+      const sorted = state.students.slice().sort((a, b) => {
+        const ga = getStudentGrade(a, getClass(a.classId)), gb = getStudentGrade(b, getClass(b.classId));
+        const r = gradeSortRank(ga) - gradeSortRank(gb);
+        return r !== 0 ? r : ga.localeCompare(gb) || (a.fullName || '').localeCompare(b.fullName || '');
+      });
+      sorted.forEach(s => {
+        const cls = getClass(s.classId);
+        lines.push([
+          getStudentGrade(s, cls), cls ? cls.name : '', s.fullName, s.nickname || '',
+          s.parentName || '', s.parentPhone || '', s.startDate || '',
+          getStudentRate(s, cls), s.status
+        ].map(csvCell).join(','));
+      });
+      downloadFile('ms-jannie-roster-by-grade-' + todayYMD() + '.csv', '\uFEFF' + lines.join('\r\n'), 'text/csv;charset=utf-8;');
+      toast('Roster CSV downloaded', 'success');
+    }
+
+    // ===================== D. TUITION & SUMMARY =====================
     function buildTuitionRows() {
       const rows = [];
       state.students.filter(s => s.status === 'active').forEach(stu => {
@@ -1895,38 +2231,28 @@
       let rows = buildTuitionRows();
       if (ui.tuiClassId !== 'all') rows = rows.filter(r => r.cls.id === ui.tuiClassId);
       const q = ui.tuiSearch.trim().toLowerCase();
-      if (q) {
-        rows = rows.filter(r =>
-          (r.stu.fullName || '').toLowerCase().includes(q) || (r.stu.nickname || '').toLowerCase().includes(q)
-        );
-      }
-      if (ui.tuiFilter === 'unpaid') {
-        rows = rows.filter(r => r.mode === 'per_session' && r.balance > 0);
-      } else if (ui.tuiFilter === 'low') {
-        rows = rows.filter(r => r.mode === 'prepaid' && r.remaining <= 2);
-      }
+      if (q) rows = rows.filter(r => (r.stu.fullName || '').toLowerCase().includes(q) || (r.stu.nickname || '').toLowerCase().includes(q));
+      if (ui.tuiFilter === 'unpaid') rows = rows.filter(r => r.mode === 'per_session' && r.balance > 0);
+      else if (ui.tuiFilter === 'low') rows = rows.filter(r => r.mode === 'prepaid' && r.remaining <= 2);
 
       const sumDue = rows.reduce((s, r) => s + (r.mode === 'per_session' ? r.due : (r.needsRenewal ? r.pkgFee : 0)), 0);
       const sumPaid = rows.reduce((s, r) => s + r.paid, 0);
       const sumBal = rows.reduce((s, r) => s + (r.mode === 'per_session' ? r.balance : (r.needsRenewal ? Math.max(0, r.pkgFee - r.paid) : 0)), 0);
 
-      const classOptions = state.classes.filter(c => !c.archived)
-        .map(c => `<option value="${esc(c.id)}" ${ui.tuiClassId === c.id ? 'selected' : ''}>${esc(c.name)}</option>`).join('');
-
       const tableBody = rows.length === 0
-        ? `<tr><td colspan="10"><div class="empty-state"><h4>No tuition records match</h4><p>Adjust filters or add students in Classes &amp; Settings.</p></div></td></tr>`
+        ? `<tr><td colspan="10"><div class="empty-state"><h4>No tuition records match</h4></div></td></tr>`
         : rows.map(r => {
             const sessionInfo = r.mode === 'prepaid'
               ? `<div><strong>${r.usedTotal}/${r.purchased}</strong> used</div><div class="muted">${r.remaining} left · ${r.billableSessions} this mo</div>`
               : `<div><strong>${r.billableSessions}</strong> billable</div><div class="muted">P:${r.att.p} L:${r.att.l} A:${r.att.a} E:${r.att.e}</div>`;
             const dueDisplay = r.mode === 'prepaid'
-              ? (r.needsRenewal ? formatNum(r.pkgFee) + '<div class="muted">Renewal pkg</div>' : '<span class="muted">Prepaid</span>')
+              ? (r.needsRenewal ? formatNum(r.pkgFee) + '<div class="muted">Renewal</div>' : '<span class="muted">Prepaid</span>')
               : formatNum(r.due);
             const balVal = r.mode === 'prepaid' ? (r.needsRenewal ? Math.max(0, r.pkgFee - r.paid) : 0) : r.balance;
             return `<tr>
               <td>
-                <div class="fw-600">${esc(r.stu.fullName)}${r.stu.nickname ? `<span class="muted">(${esc(r.stu.nickname)})</span>` : ''}</div>
-                <div class="muted">${esc(r.cls.name)} · <span class="badge ${r.mode === 'prepaid' ? 'badge-indigo' : 'badge-slate'}" style="font-size:10px;padding:1px 6px;">${r.mode === 'prepaid' ? 'Prepaid' : 'Per-session'}</span></div>
+                <div class="fw-600">${esc(r.stu.fullName)} ${r.stu.nickname ? `<span class="muted">(${esc(r.stu.nickname)})</span>` : ''}</div>
+                <div class="muted">${esc(getStudentGrade(r.stu, r.cls))} · ${esc(r.cls.name)}</div>
               </td>
               <td class="nowrap">${sessionInfo}</td>
               <td class="text-right nowrap">${formatNum(r.rate)}</td>
@@ -1935,10 +2261,8 @@
               <td class="text-right nowrap fw-700" style="color:${balVal > 0 ? 'var(--a-tx)' : 'var(--text-muted)'};">${formatNum(balVal)}</td>
               <td class="text-center"><span class="badge ${r.badge}">${esc(r.status)}</span></td>
               <td class="nowrap muted">${esc(r.lastDate || '—')}</td>
-              <td class="muted" style="max-width:170px;">${esc(r.lastNotes || '—')}</td>
-              <td class="text-right nowrap">
-                <button type="button" class="btn btn-sm btn-soft" data-tui-pay="${esc(r.stu.id)}" data-tui-cls="${esc(r.cls.id)}">Pay</button>
-              </td>
+              <td class="muted" style="max-width:165px;">${esc(r.lastNotes || '—')}</td>
+              <td class="text-right nowrap"><button type="button" class="btn btn-sm btn-soft" data-tui-pay="${esc(r.stu.id)}" data-tui-cls="${esc(r.cls.id)}">Pay</button></td>
             </tr>`;
           }).join('');
 
@@ -1947,40 +2271,29 @@
           <div class="card-header">
             <div>
               <div class="card-title">Tuition &amp; Summary — ${formatMonthLabel(ui.month)}</div>
-              <div class="card-sub">Filtered Totals — Due: <strong>${formatVND(sumDue)}</strong> · Collected: <strong style="color:var(--p-tx);">${formatVND(sumPaid)}</strong> · Balance: <strong style="color:${sumBal > 0 ? 'var(--a-tx)' : 'inherit'};">${formatVND(sumBal)}</strong></div>
+              <div class="card-sub">Due: <strong>${formatVND(sumDue)}</strong> · Collected: <strong style="color:var(--p-tx);">${formatVND(sumPaid)}</strong> · Balance: <strong style="color:${sumBal > 0 ? 'var(--a-tx)' : 'inherit'};">${formatVND(sumBal)}</strong></div>
             </div>
             <button type="button" class="btn btn-primary btn-sm" id="btnExportMonthlyCSV">Export Monthly CSV</button>
           </div>
-
           <div class="toolbar">
             <select class="select" id="tuiClassSelect" style="min-width:200px;">
               <option value="all">All Active Classes</option>
-              ${classOptions}
+              ${activeClasses().map(c => `<option value="${esc(c.id)}" ${ui.tuiClassId === c.id ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}
             </select>
-            <input type="text" class="input" id="tuiSearchInput" placeholder="Search name or nickname..." value="${esc(ui.tuiSearch)}" style="min-width:190px;" />
+            <input type="text" class="input" id="tuiSearchInput" placeholder="Search name/nickname..." value="${esc(ui.tuiSearch)}" style="min-width:185px;" />
             <div class="pill-group">
               <button type="button" class="pill ${ui.tuiFilter === 'all' ? 'active' : ''}" data-tui-filter="all">All</button>
               <button type="button" class="pill ${ui.tuiFilter === 'unpaid' ? 'active' : ''}" data-tui-filter="unpaid">Unpaid Only</button>
               <button type="button" class="pill ${ui.tuiFilter === 'low' ? 'active' : ''}" data-tui-filter="low">Low Prepaid (&le;2)</button>
             </div>
           </div>
-
           <div class="table-wrap">
             <table>
-              <thead>
-                <tr>
-                  <th>Student / Class</th>
-                  <th>Sessions / Package</th>
-                  <th class="text-right">Rate (VND)</th>
-                  <th class="text-right">Total Due</th>
-                  <th class="text-right">Amount Paid</th>
-                  <th class="text-right">Balance</th>
-                  <th class="text-center">Status</th>
-                  <th>Payment Date</th>
-                  <th>Payment Note</th>
-                  <th class="text-right">Action</th>
-                </tr>
-              </thead>
+              <thead><tr>
+                <th>Student / Grade / Class</th><th>Sessions / Pkg</th><th class="text-right">Rate (VND)</th>
+                <th class="text-right">Due</th><th class="text-right">Paid</th><th class="text-right">Balance</th>
+                <th class="text-center">Status</th><th>Date</th><th>Note</th><th class="text-right">Action</th>
+              </tr></thead>
               <tbody>${tableBody}</tbody>
             </table>
           </div>
@@ -1989,201 +2302,102 @@
 
       el('tuiClassSelect').addEventListener('change', (e) => { ui.tuiClassId = e.target.value; renderTuition(); });
       el('tuiSearchInput').addEventListener('input', (e) => {
-        ui.tuiSearch = e.target.value;
-        const pos = e.target.selectionStart;
-        renderTuition();
-        const inp = el('tuiSearchInput');
-        if (inp) { inp.focus(); inp.setSelectionRange(pos, pos); }
+        ui.tuiSearch = e.target.value; const pos = e.target.selectionStart;
+        renderTuition(); const inp = el('tuiSearchInput'); if (inp) { inp.focus(); inp.setSelectionRange(pos, pos); }
       });
-      container.querySelectorAll('[data-tui-filter]').forEach(btn => {
-        btn.addEventListener('click', () => { ui.tuiFilter = btn.dataset.tuiFilter; renderTuition(); });
-      });
+      container.querySelectorAll('[data-tui-filter]').forEach(b => b.addEventListener('click', () => { ui.tuiFilter = b.dataset.tuiFilter; renderTuition(); }));
       el('btnExportMonthlyCSV').addEventListener('click', exportMonthlyCSV);
-      container.querySelectorAll('[data-tui-pay]').forEach(btn => {
-        btn.addEventListener('click', () => openPaymentModal(btn.dataset.tuiPay, btn.dataset.tuiCls));
-      });
+      container.querySelectorAll('[data-tui-pay]').forEach(b => b.addEventListener('click', () => openPaymentModal(b.dataset.tuiPay, b.dataset.tuiCls)));
     }
 
     function openPaymentModal(studentId, classId) {
-      const stu = getStudent(studentId);
-      const cls = getClass(classId);
+      const stu = getStudent(studentId), cls = getClass(classId);
       if (!stu || !cls) return;
       const row = calcTuitionRow(stu, cls, ui.month);
-      const suggested = row.mode === 'prepaid'
-        ? (row.needsRenewal ? Math.max(0, row.pkgFee - row.paid) : row.pkgFee)
-        : row.balance;
+      const suggested = row.mode === 'prepaid' ? (row.needsRenewal ? Math.max(0, row.pkgFee - row.paid) : row.pkgFee) : row.balance;
 
       const historyHtml = row.monthPayments.length === 0
         ? `<div class="muted">No payments logged for ${formatMonthLabel(ui.month)} yet.</div>`
         : row.monthPayments.map(p => `
             <div class="pay-history-item">
-              <div>
-                <strong>${formatVND(p.amount)}</strong> ·${esc(p.method)} · ${esc(p.date)}${p.sessionsAdded ? ` <span class="badge badge-indigo">+${p.sessionsAdded} sessions</span>` : ''}
-                ${p.note ? `<div class="muted">${esc(p.note)}</div>` : ''}
-              </div>
+              <div><strong>${formatVND(p.amount)}</strong> · ${esc(p.method)} · ${esc(p.date)}
+              ${p.sessionsAdded ? ` <span class="badge badge-theme">+${p.sessionsAdded} sessions</span>` : ''}
+              ${p.note ? `<div class="muted">${esc(p.note)}</div>` : ''}</div>
               <button type="button" class="btn btn-xs btn-danger-outline" data-del-pay="${esc(p.id)}">Delete</button>
-            </div>
-          `).join('');
+            </div>`).join('');
 
       const prepaidHtml = row.mode === 'prepaid' ? `
         <div class="field">
-          <label>Prepaid Sessions Top-up (adds to purchased package)</label>
+          <label>Prepaid Sessions Top-up</label>
           <div style="display:flex;gap:8px;">
             <input type="number" class="input" id="payAddSessions" min="0" value="0" style="flex:1;" />
             <button type="button" class="btn btn-soft btn-sm" id="btnQuickPkg">+${cls.packageSize} sessions</button>
           </div>
           <span class="muted">Currently ${row.usedTotal}/${row.purchased} used (${row.remaining} remaining).</span>
-        </div>
-      ` : '';
+        </div>` : '';
 
       openModal(
         'Record Payment — ' + stu.fullName,
-        `
-          <div style="background:var(--surface-alt);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 12px;margin-bottom:14px;font-size:12.5px;">
-            <div><strong>Class:</strong> ${esc(cls.name)} (${row.mode === 'prepaid' ? 'Prepaid' : 'Per-session'}) · <strong>Month:</strong>${formatMonthLabel(ui.month)}</div>
-            <div style="margin-top:3px;"><strong>Rate:</strong> ${formatVND(row.rate)} · <strong>Paid this mo:</strong> ${formatVND(row.paid)} · <strong>${row.mode === 'prepaid' ? 'Suggested Package Fee' : 'Remaining Balance'}:</strong> <span style="color:var(--primary);font-weight:700;">${formatVND(suggested)}</span></div>
-          </div>
-
-          <div class="field-row">
-            <div class="field">
-              <label>Amount (VND)</label>
-              <div style="display:flex;gap:6px;">
-                <input type="number" class="input" id="payAmount" min="0" step="1000" value="${suggested > 0 ? suggested : ''}" placeholder="e.g., 600000" style="width:100%;" />
-              </div>
-            </div>
-            <div class="field">
-              <label>Payment Date</label>
-              <input type="date" class="input" id="payDate" value="${todayYMD()}" />
-            </div>
-          </div>
-
-          ${prepaidHtml}
-
-          <div class="field">
-            <label>Payment Method</label>
-            <select class="select" id="payMethod">
-              <option value="Bank Transfer">Bank Transfer</option>
-              <option value="Cash">Cash</option>
-            </select>
-          </div>
-
-          <div class="field">
-            <label>Payment Note</label>
-            <input type="text" class="input" id="payNote" placeholder="e.g., Full December fee, Partial installment..." />
-          </div>
-
-          <div class="divider"></div>
-          <div class="fw-600" style="font-size:12.5px;margin-bottom:8px;">Payments Logged (${formatMonthLabel(ui.month)})</div>${historyHtml}
-        `,
+        `<div style="background:var(--surface-alt);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 12px;margin-bottom:14px;font-size:12.5px;">
+          <div><strong>Grade:</strong> ${esc(getStudentGrade(stu, cls))} · <strong>Class:</strong> ${esc(cls.name)}</div>
+          <div style="margin-top:3px;"><strong>Rate:</strong> ${formatVND(row.rate)} · <strong>Paid:</strong> ${formatVND(row.paid)} · <strong>Suggested:</strong> <span style="color:var(--primary);font-weight:700;">${formatVND(suggested)}</span></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label>Amount (VND)</label><input type="number" class="input" id="payAmount" min="0" step="1000" value="${suggested > 0 ? suggested : ''}" /></div>
+          <div class="field"><label>Payment Date</label><input type="date" class="input" id="payDate" value="${todayYMD()}" /></div>
+        </div>
+        ${prepaidHtml}
+        <div class="field"><label>Payment Method</label>
+          <select class="select" id="payMethod"><option value="Bank Transfer">Bank Transfer</option><option value="Cash">Cash</option></select>
+        </div>
+        <div class="field"><label>Payment Note</label><input type="text" class="input" id="payNote" placeholder="Full fee, partial installment..." /></div>
+        <div class="divider"></div>
+        <div class="fw-600" style="font-size:12.5px;margin-bottom:8px;">Payments Logged (${formatMonthLabel(ui.month)})</div>
+        ${historyHtml}`,
         `<button type="button" class="btn" id="btnPayCancel">Close</button>
          <button type="button" class="btn btn-primary" id="btnPaySave">Save Payment</button>`,
         '500px'
       );
-
-      const quickPkg = el('btnQuickPkg');
-      if (quickPkg) {
-        quickPkg.addEventListener('click', () => {
-          el('payAddSessions').value = cls.packageSize;
-          if (!el('payAmount').value) el('payAmount').value = row.pkgFee;
-        });
-      }
-
+      const qp = el('btnQuickPkg');
+      if (qp) qp.addEventListener('click', () => { el('payAddSessions').value = cls.packageSize; if (!el('payAmount').value) el('payAmount').value = row.pkgFee; });
       el('modalBody').querySelectorAll('[data-del-pay]').forEach(btn => {
         btn.addEventListener('click', () => {
           const pid = btn.dataset.delPay;
           const pObj = state.payments.find(x => x.id === pid);
-          if (pObj && pObj.sessionsAdded && Number(pObj.sessionsAdded) > 0) {
-            stu.packagePurchased = Math.max(0, (Number(stu.packagePurchased) || 0) - Number(pObj.sessionsAdded));
-          }
+          if (pObj && pObj.sessionsAdded > 0) stu.packagePurchased = Math.max(0, (Number(stu.packagePurchased) || 0) - Number(pObj.sessionsAdded));
           state.payments = state.payments.filter(x => x.id !== pid);
-          save();
-          renderAll();
-          toast('Payment removed');
+          save(); renderAll(); toast('Payment removed');
           openPaymentModal(studentId, classId);
         });
       });
-
       el('btnPayCancel').addEventListener('click', closeModal);
       el('btnPaySave').addEventListener('click', () => {
         const amount = Number(el('payAmount').value) || 0;
         const sessionsAdded = row.mode === 'prepaid' ? Math.max(0, Math.round(Number(el('payAddSessions').value) || 0)) : 0;
-        if (amount <= 0 && sessionsAdded <= 0) {
-          toast('Enter a payment amount or top-up sessions.', 'error');
-          return;
-        }
-        const dt = el('payDate').value || todayYMD();
-        const method = el('payMethod').value;
-        const note = el('payNote').value.trim();
-
-        state.payments.push({
-          id: uid('pay'),
-          studentId: stu.id,
-          classId: cls.id,
-          month: ui.month,
-          amount,
-          date: dt,
-          method,
-          note,
-          sessionsAdded
-        });
-        if (sessionsAdded > 0) {
-          stu.packagePurchased = (Number(stu.packagePurchased) || Number(cls.packageSize) || 12) + sessionsAdded;
-        }
-        save();
-        closeModal();
-        renderAll();
-        toast('Payment saved', 'success');
+        if (amount <= 0 && sessionsAdded <= 0) { toast('Enter an amount or top-up sessions.', 'error'); return; }
+        state.payments.push({ id: uid('pay'), studentId: stu.id, classId: cls.id, month: ui.month, amount, date: el('payDate').value || todayYMD(), method: el('payMethod').value, note: el('payNote').value.trim(), sessionsAdded });
+        if (sessionsAdded > 0) stu.packagePurchased = (Number(stu.packagePurchased) || Number(cls.packageSize) || 12) + sessionsAdded;
+        save(); closeModal(); renderAll(); toast('Payment saved', 'success');
       });
     }
 
     function exportMonthlyCSV() {
       const rows = ui.tuiClassId === 'all' ? buildTuitionRows() : buildTuitionRows().filter(r => r.cls.id === ui.tuiClassId);
-      const headers = [
-        'Month', 'Class', 'Billing Mode', 'Student Name', 'Nickname',
-        'Total Sessions', 'Present', 'Absent', 'Excused', 'Late', 'Attendance Rate (%)',
-        'Billable Sessions (Month)', 'Prepaid Used (Total)', 'Prepaid Remaining',
-        'Rate (VND)', 'Total Due (VND)', 'Amount Paid (VND)', 'Balance (VND)',
-        'Status', 'Latest Payment Date', 'Payment Notes'
-      ];
+      const headers = ['Month','Grade / Level','Class','Billing Mode','Student Name','Nickname','Active Days','Present','Absent','Excused','Late','Attendance Rate (%)','Billable','Prepaid Used','Prepaid Remaining','Rate (VND)','Due (VND)','Paid (VND)','Balance (VND)','Status','Latest Payment Date','Notes'];
       const lines = [headers.map(csvCell).join(',')];
       rows.forEach(r => {
         const due = r.mode === 'prepaid' ? (r.needsRenewal ? r.pkgFee : 0) : r.due;
         const bal = r.mode === 'prepaid' ? (r.needsRenewal ? Math.max(0, r.pkgFee - r.paid) : 0) : r.balance;
-        lines.push([
-          ui.month,
-          r.cls.name,
-          r.mode === 'prepaid' ? 'Prepaid Package' : 'Pay-per-session',
-          r.stu.fullName,
-          r.stu.nickname || '',
-          r.att.totalSessions,
-          r.att.p,
-          r.att.a,
-          r.att.e,
-          r.att.l,
-          r.att.rate === null ? '' : r.att.rate,
-          r.att.billable,
-          r.mode === 'prepaid' ? r.usedTotal : '',
-          r.mode === 'prepaid' ? r.remaining : '',
-          r.rate,
-          due,
-          r.paid,
-          bal,
-          r.status,
-          r.lastDate,
-          r.lastNotes
-        ].map(csvCell).join(','));
+        lines.push([ui.month, getStudentGrade(r.stu, r.cls), r.cls.name, r.mode === 'prepaid' ? 'Prepaid' : 'Per-session', r.stu.fullName, r.stu.nickname || '', r.att.totalSessions, r.att.p, r.att.a, r.att.e, r.att.l, r.att.rate === null ? '' : r.att.rate, r.att.billable, r.mode === 'prepaid' ? r.usedTotal : '', r.mode === 'prepaid' ? r.remaining : '', r.rate, due, r.paid, bal, r.status, r.lastDate, r.lastNotes].map(csvCell).join(','));
       });
-      const csv = '\uFEFF' + lines.join('\r\n');
-      downloadFile('ms-jannie-report-' + ui.month + '.csv', csv, 'text/csv;charset=utf-8;');
+      downloadFile('ms-jannie-report-' + ui.month + '.csv', '\uFEFF' + lines.join('\r\n'), 'text/csv;charset=utf-8;');
       toast('Monthly CSV downloaded', 'success');
     }
 
-    // ===================== D. EVALUATIONS & FEEDBACK =====================
+    // ===================== E. EVALUATIONS & FEEDBACK =====================
     function renderStarsRow(label, key, value) {
       let btns = '';
-      for (let i = 1; i <= 5; i++) {
-        btns += `<button type="button" class="star-btn ${i <= value ? 'filled' : ''}" data-star-key="${key}" data-star-val="${i}" aria-label="${i} star">&#9733;</button>`;
-      }
+      for (let i = 1; i <= 5; i++) btns += `<button type="button" class="star-btn ${i <= value ? 'filled' : ''}" data-star-key="${key}" data-star-val="${i}">&#9733;</button>`;
       return `<div class="star-row"><span class="fw-600" style="font-size:13px;">${esc(label)}</span><div class="stars">${btns}</div></div>`;
     }
 
@@ -2192,18 +2406,11 @@
       const actives = activeClasses();
       const formClassStudents = state.students.filter(s => s.classId === ui.evalFormClassId && s.status === 'active');
 
-      // Filter history
       let list = state.evaluations.slice().sort((a, b) => (b.date || '').localeCompare(a.date || ''));
       if (ui.evalClassId !== 'all') list = list.filter(ev => ev.classId === ui.evalClassId);
       if (ui.evalStudentId !== 'all') list = list.filter(ev => ev.studentId === ui.evalStudentId);
-
-      const filterStudents = ui.evalClassId === 'all'
-        ? state.students
-        : state.students.filter(s => s.classId === ui.evalClassId);
-
-      const chipsHtml = QUICK_CHIPS.map(txt =>
-        `<button type="button" class="chip" data-chip="${esc(txt)}">+ ${esc(txt)}</button>`
-      ).join('');
+      const filterStudents = ui.evalClassId === 'all' ? state.students : state.students.filter(s => s.classId === ui.evalClassId);
 
       const formHtml = !actives.length
-        ? `<div class="empty-state"><h4>No
+        ? `<div class="empty-state"><h4>No active classes</h4><p>Create a class in Settings first.</p></div>`
+        : `<form id
